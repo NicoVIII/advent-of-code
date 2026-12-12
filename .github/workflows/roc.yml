@@ -1,0 +1,28 @@
+name: Tests - Roc
+
+on:
+  push:
+    paths:
+      - ".github/workflows/roc.yml"
+      - "solutions/roc/**"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: NicoVIII/advent-of-code-data
+          path: puzzle-data
+          ssh-key: ${{ secrets.PUZZLE_DATA_KEY }}
+          persist-credentials: false
+      - uses: roc-lang/setup-roc@v0.4.0
+        with:
+          version: nightly
+          nightly-tag: nightly-2026-12-12-a6ebb0e-safe
+      - name: Run tests
+        run: cd ./solutions/roc/ && ./test_all.py

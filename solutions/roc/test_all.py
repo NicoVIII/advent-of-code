@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""This script runs the roc run command for each input file in the folders
+"""This script runs the solution of each <year>/<day> folder for each of its input files
 and compares the output to the expected output in the corresponding output file."""
 
 import os
 import subprocess
 import sys
 from typing import Final
+
+ROC_DIR: Final = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR: Final = os.path.join(ROC_DIR, '..', '..', 'puzzle-data')
 
 
 def run_test_for_file(folder: str, input_path: str) -> list[str] | None:
@@ -19,14 +22,13 @@ def run_test_for_file(folder: str, input_path: str) -> list[str] | None:
         expected_output1 = lines[0].strip()
         expected_output2 = lines[1].strip()
 
-    # Call roc run with the input file and compare the output to the expected output
-    # We have to add an additional .. because we run roc in the subfolders
+    # Run the solution with the input file and compare the output to the expected output
     result = subprocess.run(
-        ['roc', 'dev', '--', f'../{input_path}'],
+        ['roc', 'main.roc', input_path],
         capture_output=True,
         text=True,
         check=False,
-        cwd=folder
+        cwd=os.path.join(ROC_DIR, folder)
     )
     if result.returncode != 0:
         return [f'Error: {result.returncode} {result.stdout} {result.stderr}']
@@ -64,13 +66,15 @@ def run_test_for_file(folder: str, input_path: str) -> list[str] | None:
     return errors if len(errors) > 0 else None
 
 
-def run_tests_for_folder(folder: str) -> bool:
-    """This function runs tests for a given folder"""
+def run_tests_for_day(year: str, day: str) -> bool:
+    """This function runs tests for the solution of a given day"""
+    folder: Final = os.path.join(year, day)
     successful_runs = 0
 
+    puzzle_dir: Final = os.path.join(DATA_DIR, year, 'puzzles', day)
     input_paths: Final = [
-        os.path.join(f'../../puzzles/{folder}', f)
-        for f in os.listdir(f'../../puzzles/{folder}')
+        os.path.join(puzzle_dir, f)
+        for f in sorted(os.listdir(puzzle_dir))
         if f.endswith('-input.txt')
     ]
     # Get the number of input files
@@ -92,16 +96,29 @@ def run_tests_for_folder(folder: str) -> bool:
     return successful_runs == num_inputs
 
 
+def numbered_folders(path: str, digits: int) -> list[str]:
+    """This function lists the subfolders named with the given number of digits"""
+    return sorted(
+        f for f in os.listdir(path)
+        if len(f) == digits and f.isdigit() and os.path.isdir(os.path.join(path, f))
+    )
+
+
 def main() -> None:
     """Main function"""
     success = True
-    folders: Final = [
-        f for f in os.listdir('.') if os.path.isdir(f) and len(f) == 2
+    days: Final = [
+        (year, day)
+        for year in numbered_folders(ROC_DIR, 4)
+        for day in numbered_folders(os.path.join(ROC_DIR, year), 2)
     ]
-    # Sort the folders by their name
-    folders.sort()
-    for folder in folders:
-        success = run_tests_for_folder(folder) and success
+    # Finding nothing means the layout changed, not that everything works
+    if not days:
+        print('No solutions found, expected them in <year>/<day>')
+        sys.exit(1)
+
+    for year, day in days:
+        success = run_tests_for_day(year, day) and success
 
     if not success:
         print('Some tests failed')
