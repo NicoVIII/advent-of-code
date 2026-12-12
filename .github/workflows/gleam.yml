@@ -6,6 +6,9 @@ on:
       - ".github/workflows/gleam.yml"
       - "solutions/gleam/**"
   pull_request:
+    paths:
+      - ".github/workflows/gleam.yml"
+      - "solutions/gleam/**"
   workflow_dispatch:
 
 jobs:
