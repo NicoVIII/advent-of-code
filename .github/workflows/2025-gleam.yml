@@ -6,6 +6,7 @@ on:
       - ".github/workflows/2025-gleam.yml"
       - "2025/solutions/gleam/**"
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:

@@ -6,6 +6,7 @@ on:
       - ".github/workflows/2024-roc.yml"
       - "2024/solutions/roc/**"
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:

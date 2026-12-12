@@ -24,7 +24,7 @@ git clone https://github.com/NicoVIII/advent-of-code-data.git puzzle-data
 
 Without access to it, put your own data into `puzzle-data`, e.g. `puzzle-data/2025/puzzles/01/puzzle-input.txt`. The tests need it.
 
-In CI the workflows clone it with a read-only deploy key, stored as `PUZZLE_DATA_KEY` in both the Actions and the Dependabot secrets. Changed data alone doesn't start a workflow.
+In CI the workflows clone it with a read-only deploy key, stored as `PUZZLE_DATA_KEY` in both the Actions and the Dependabot secrets. Changed data alone doesn't start a workflow, so start it by hand from the Actions tab.
 
 ## Finished years
 

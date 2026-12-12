@@ -6,6 +6,7 @@ on:
       - ".github/workflows/2022-fsharp.yml"
       - "2022/solutions/fsharp/**"
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
