@@ -23,14 +23,16 @@ def run_test_for_file(folder: str, input_path: str) -> list[str] | None:
         expected_output2 = lines[1].strip()
 
     # Run the solution with the input file and compare the output to the expected output
+    # Roc hands '--' to the app as its first argument, the solutions read their path from the second
     result = subprocess.run(
-        ['roc', 'main.roc', input_path],
+        ['roc', 'main.roc', '--', input_path],
         capture_output=True,
         text=True,
         check=False,
         cwd=os.path.join(ROC_DIR, folder)
     )
-    if result.returncode != 0:
+    # Roc exits with 2 if the app ran successfully, but the compiler reported warnings
+    if result.returncode not in (0, 2):
         return [f'Error: {result.returncode} {result.stdout} {result.stderr}']
 
     # Remove lines not starting with Part
