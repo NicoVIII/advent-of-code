@@ -1,0 +1,27 @@
+name: Tests - F#
+
+on:
+  push:
+    paths:
+      - ".github/workflows/fsharp.yml"
+      - "solutions/fsharp/**"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: NicoVIII/advent-of-code-data
+          path: puzzle-data
+          ssh-key: ${{ secrets.PUZZLE_DATA_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.100
+      - name: Run tests
+        run: cd ./solutions/fsharp/ && dotnet tool restore && ./test-all.sh
