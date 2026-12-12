@@ -12,8 +12,10 @@ updates:
    schedule:
      interval: weekly
  - package-ecosystem: "devcontainers"
+   # List every project, don't use a glob: Dependabot can't tell whether globs
+   # in two entries overlap and then rejects this whole file.
    directories:
-    - "/solutions-ai/*"
+    - "/solutions-ai/gleam"
    schedule:
      interval: weekly
    cooldown:
