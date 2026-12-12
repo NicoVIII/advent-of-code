@@ -17,6 +17,7 @@ updates:
    # in two entries overlap and then rejects this whole file.
    directories:
     - "/solutions-ai/gleam"
+    - "/solutions-ai/go"
    schedule:
      interval: weekly
    cooldown:

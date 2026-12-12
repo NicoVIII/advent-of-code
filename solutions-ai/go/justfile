@@ -1,0 +1,21 @@
+# List the recipes
+default:
+    @just --list
+
+# Run every check
+check: check-format lint test
+
+# gofmt only lists badly formatted files, it doesn't fail because of them
+check-format:
+    @unformatted="$(gofmt -l .)"; echo "$unformatted"; test -z "$unformatted"
+
+lint:
+    go vet ./...
+
+# The test cache doesn't notice changed puzzle data, because it lies outside of the module
+test:
+    go test -count=1 ./...
+
+# Solve a day, e.g. `just run 2025 01`
+run year day input=("../../puzzle-data/" + year + "/puzzles/" + day + "/puzzle-input.txt"):
+    go run ./year{{ year }}/day{{ day }} {{ input }}
