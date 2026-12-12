@@ -1,10 +1,10 @@
-name: Tests - 2025 - Gleam
+name: Tests - Gleam
 
 on:
   push:
     paths:
-      - ".github/workflows/2025-gleam.yml"
-      - "2025/solutions/gleam/**"
+      - ".github/workflows/gleam.yml"
+      - "solutions/gleam/**"
   pull_request:
   workflow_dispatch:
 
@@ -22,8 +22,7 @@ jobs:
       - uses: erlef/setup-beam@v1
         with:
           otp-version: "27.1.2"
-          gleam-version: "1.15.2"
+          gleam-version: "1.19.2"
           rebar3-version: "3"
       - name: Run tests
-        run: ./2025/solutions/gleam/test-all.sh
-  
+        run: ./solutions/gleam/test-all.sh

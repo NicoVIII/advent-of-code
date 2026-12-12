@@ -1,0 +1,6 @@
+[arg('year', pattern='\d{4}', help='The year to run the solution for.'), arg('day', pattern='\d{2}', help='The day to run the solution for.')]
+run year day input=("../../../../puzzle-data/" + year + "/puzzles/" + day + "/puzzle-input.txt"):
+    cd {{ year }}/day{{ day }} && gleam run -- {{ input }}
+
+test-all:
+    ./test-all.sh

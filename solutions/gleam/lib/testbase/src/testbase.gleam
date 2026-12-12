@@ -5,6 +5,10 @@ import gleam/string
 import gleeunit/should
 import simplifile
 
+pub type Solution {
+  Solution(year: String, day: String)
+}
+
 fn get_output_filename(input_filename) {
   string.replace(input_filename, each: "-input", with: "-output")
 }
@@ -13,9 +17,14 @@ pub fn run_for_testset(
   preprocess preprocess: fn(String) -> a,
   solve_part1 solve_part1: Option(fn(a) -> String),
   solve_part2 solve_part2: Option(fn(a) -> String),
-  day day: String,
+  solution solution: Solution,
 ) {
-  let basepath = "../../../puzzles/" <> day <> "/"
+  let basepath =
+    "../../../../puzzle-data/"
+    <> solution.year
+    <> "/puzzles/"
+    <> solution.day
+    <> "/"
   io.println("Testing with inputs from: " <> basepath)
   let assert Ok(entries) = simplifile.read_directory(basepath)
   list.filter(entries, fn(entry) { string.ends_with(entry, "-input.txt") })
@@ -55,7 +64,6 @@ pub fn run_for_testset(
     case solve_part1, part1_expected {
       Some(part1), Some(expected) -> {
         let actual = part1(preprocessed_data)
-        io.println("Part 1: " <> actual)
         should.equal(actual, expected)
       }
       _, _ -> Nil
@@ -63,7 +71,6 @@ pub fn run_for_testset(
     case solve_part2, part2_expected {
       Some(part2), Some(expected) -> {
         let actual = part2(preprocessed_data)
-        io.println("Part 2: " <> actual)
         should.equal(actual, expected)
       }
       _, _ -> Nil

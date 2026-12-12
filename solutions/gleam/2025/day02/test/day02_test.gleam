@@ -2,7 +2,7 @@ import gleam/list
 import gleam/option.{Some}
 import gleeunit
 import id_range
-import testbase
+import testbase.{Solution}
 
 import day02
 import id
@@ -66,7 +66,7 @@ pub fn testset_test() {
     day02.parse,
     Some(day02.solve_part1),
     option.None,
-    day: "02",
+    Solution(year: "2025", day: "02"),
   )
 }
 

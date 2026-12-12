@@ -4,7 +4,7 @@ import gleeunit
 
 import day01
 import dial
-import testbase
+import testbase.{Solution}
 
 pub fn turn_left_and_count_zero_passes_test() {
   let dial = dial.new_exn(50)
@@ -89,7 +89,7 @@ pub fn testset_test() {
     day01.parse,
     Some(day01.solve_part1),
     Some(day01.solve_part2),
-    day: "01",
+    Solution(year: "2025", day: "01"),
   )
 }
 

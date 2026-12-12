@@ -72,7 +72,6 @@ pub fn solve(data: Data, is_id_invalid: fn(id.T) -> Bool) {
     })
   })
   |> list.map(id.value)
-  |> echo
   |> list.fold(from: 0, with: int.add)
   |> int.to_string()
 }
