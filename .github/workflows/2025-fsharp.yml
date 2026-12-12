@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - ".github/workflows/2025-fsharp.yml"
-      - "2025/puzzles/**"
       - "2025/solutions/fsharp/**"
   pull_request:
 
@@ -14,6 +13,12 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+    - uses: actions/checkout@v7
+      with:
+        repository: NicoVIII/advent-of-code-data
+        path: puzzle-data
+        ssh-key: ${{ secrets.PUZZLE_DATA_KEY }}
+        persist-credentials: false
     - uses: actions/setup-dotnet@v6
       with:
         dotnet-version: 10.0.100

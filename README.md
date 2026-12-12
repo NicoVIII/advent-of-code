@@ -14,6 +14,18 @@ This means e.g. `2022/solutions/rust/03` is the solution to the third day of the
 
 Everything in a `solutions` folder is written by me, by hand. Solutions written by an AI agent are kept apart in `solutions-ai`, one folder per language: `2025/solutions-ai/gleam` holds the agent's Gleam solutions for 2025. They are an experiment to see how an agent solves the puzzles with my coding standards and without access to my solutions.
 
+## Puzzle data
+
+Puzzle texts, inputs and expected outputs are not part of this repository, because Advent of Code [asks not to republish them](https://adventofcode.com/about). They are in a private repository, and the `inputs`, `outputs` and `puzzles` folders are symlinks into a clone of it:
+
+```sh
+git clone https://github.com/NicoVIII/advent-of-code-data.git puzzle-data
+```
+
+Without access to it, put your own data into `puzzle-data`, e.g. `puzzle-data/2025/puzzles/01/puzzle-input.txt`. The tests need it.
+
+In CI the workflows clone it with a read-only deploy key, stored as `PUZZLE_DATA_KEY` in both the Actions and the Dependabot secrets. Changed data alone doesn't start a workflow.
+
 ## Finished years
 
 - ... None yet :(

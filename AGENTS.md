@@ -14,3 +14,7 @@ influence between the two spoils the result.
   solutions are written from scratch in `solutions-ai/`.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
   `solutions/`. Name workflows `<year>-ai-<language>.yml`.
+- **Never commit puzzle texts, inputs, examples or answers to this repository**, also not inside
+  tests or comments. It is public, and Advent of Code forbids republishing them. They belong in the
+  private repository cloned at `puzzle-data/`, which the `puzzles` folders link to. Commit new data
+  there.
