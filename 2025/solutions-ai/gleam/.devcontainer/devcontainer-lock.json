@@ -1,0 +1,19 @@
+{
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "version": "2.7.2",
+      "resolved": "ghcr.io/devcontainers/features/common-utils@sha256:08e5a6ad4b672301c2010944217aeea4f428a87f4349d9bbf8bc97211238674b",
+      "integrity": "sha256:08e5a6ad4b672301c2010944217aeea4f428a87f4349d9bbf8bc97211238674b"
+    },
+    "ghcr.io/nicoviii/devcontainer-features/gleam:0.2": {
+      "version": "0.2.1",
+      "resolved": "ghcr.io/nicoviii/devcontainer-features/gleam@sha256:ab3f26e6921dc6352e66e6731befa3baf2341e66ae179527266d6830854c6ddf",
+      "integrity": "sha256:ab3f26e6921dc6352e66e6731befa3baf2341e66ae179527266d6830854c6ddf"
+    },
+    "ghcr.io/nicoviii/devcontainer-features/just:0.1": {
+      "version": "0.1.1",
+      "resolved": "ghcr.io/nicoviii/devcontainer-features/just@sha256:e1a0e1ceaf9a8e15bec70ccbd6d946f4388cd6963675bd9b9949a067854fe66c",
+      "integrity": "sha256:e1a0e1ceaf9a8e15bec70ccbd6d946f4388cd6963675bd9b9949a067854fe66c"
+    }
+  }
+}

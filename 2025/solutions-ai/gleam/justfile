@@ -1,0 +1,19 @@
+# List the recipes
+default:
+    @just --list
+
+# Run every check
+check: check-format build test
+
+check-format:
+    gleam format --check src test
+
+build:
+    gleam build --warnings-as-errors
+
+test:
+    gleam test
+
+# Solve a day, e.g. `just run 01`
+run day input=("../../puzzles/" + day + "/puzzle-input.txt"):
+    gleam run --module day{{ day }} -- {{ input }}
