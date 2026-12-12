@@ -1,4 +1,4 @@
-name = "day02"
+name = "day01"
 version = "1.0.0"
 
 # Fill out these fields if you intend to generate HTML documentation or publish
@@ -16,8 +16,8 @@ gleam = ">= 1.15.0"
 
 [dependencies]
 gleam_stdlib = ">= 0.70.0 and < 2.0.0"
-solutionbase = { path = "../lib/solutionbase" }
+solutionbase = { path = "../../lib/solutionbase" }
 
 [dev-dependencies]
 gleeunit = ">= 1.0.0 and < 2.0.0"
-testbase = { path = "../lib/testbase" }
+testbase = { path = "../../lib/testbase" }
