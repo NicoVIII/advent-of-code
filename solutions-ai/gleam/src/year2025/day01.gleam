@@ -1,9 +1,9 @@
 import argv
-import day01/safe
 import gleam/int
 import gleam/io
 import gleam/result
 import simplifile
+import year2025/day01/safe
 
 /// The answers to both parts, one per line.
 pub fn solve(input: String) -> Result(String, safe.ParseError) {
@@ -38,7 +38,7 @@ fn exit(status: Int) -> Nil
 pub fn main() -> Nil {
   let outcome = case argv.load().arguments {
     [path] -> solve_file(path)
-    _ -> Error("Usage: gleam run --module day01 -- <input file>")
+    _ -> Error("Usage: gleam run --module year2025/day01 -- <input file>")
   }
   case outcome {
     Ok(answers) -> io.print(answers)

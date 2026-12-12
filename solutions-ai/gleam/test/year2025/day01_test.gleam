@@ -1,8 +1,9 @@
-import day01
 import simplifile
+import year2025/day01
 
 fn read_puzzle_file(name: String) -> String {
-  let assert Ok(content) = simplifile.read("../../puzzles/01/" <> name)
+  let assert Ok(content) =
+    simplifile.read("../../puzzle-data/2025/puzzles/01/" <> name)
   content
 }
 

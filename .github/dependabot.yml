@@ -13,7 +13,7 @@ updates:
      interval: weekly
  - package-ecosystem: "devcontainers"
    directories:
-    - "/*/solutions-ai/*"
+    - "/solutions-ai/*"
    schedule:
      interval: weekly
    cooldown:

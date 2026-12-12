@@ -1,8 +1,8 @@
-import day01/safe
 import gleam/int
 import gleam/list
 import gleam/string
 import qcheck
+import year2025/day01/safe
 
 fn parse(lines: List(String)) -> List(safe.Rotation) {
   let assert Ok(rotations) = safe.parse_document(string.join(lines, "\n"))
