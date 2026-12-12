@@ -1,0 +1,16 @@
+# Agent instructions
+
+`<year>/solutions/` is handwritten by the maintainer. Agents work only in `<year>/solutions-ai/`.
+The repository compares what an agent writes on its own with the handwritten solutions, so any
+influence between the two spoils the result.
+
+- **Never read or change anything under `<year>/solutions/`**, whichever way: file tools, shell
+  commands, searches across the repository, git history, other branches or GitHub. The deny rules in
+  `.claude/settings.json` don't catch every route. Exclude the directories from repository-wide
+  searches, e.g. `git grep <pattern> -- ':!*/solutions/*'`.
+- **Work only in a session started at the repository root.** Started in a subdirectory, Claude Code
+  doesn't load the deny rules. If yours was, stop and tell the maintainer.
+- **Depend on nothing in there either.** Helper libraries, scripts and configuration for agent
+  solutions are written from scratch in `solutions-ai/`.
+- **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
+  `solutions/`. Name workflows `<year>-ai-<language>.yml`.

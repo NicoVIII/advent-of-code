@@ -10,6 +10,10 @@ The folders are structured as follows:
 
 This means e.g. `2022/solutions/rust/03` is the solution to the third day of the Advent of Code 2022, written in Rust.
 
+## Handwritten and AI solutions
+
+Everything in a `solutions` folder is written by me, by hand. Solutions written by an AI agent are kept apart in `solutions-ai`, with the same structure below it: `2025/solutions-ai/gleam` holds the agent's Gleam solutions for 2025. They are an experiment to see how an agent solves the puzzles with my coding standards and without access to my solutions.
+
 ## Finished years
 
 - ... None yet :(
