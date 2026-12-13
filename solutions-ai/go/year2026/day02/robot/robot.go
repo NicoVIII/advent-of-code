@@ -31,16 +31,16 @@ func (from Color) distanceTo(to Color) int {
 type Program []Color
 
 // ParseProgram reads a program with one letter per color.
-func ParseProgram(letters string) (Program, error) {
+func ParseProgram(letters string) Program {
 	var program Program
-	for index, letter := range letters {
+	for _, letter := range letters {
 		color := strings.IndexRune(pattern, letter)
 		if color < 0 {
-			return nil, fmt.Errorf("position %d: unknown color %q", index+1, letter)
+			panic(fmt.Sprintf("unknown color %q", letter))
 		}
 		program = append(program, Color(color))
 	}
-	return program, nil
+	return program
 }
 
 // Distance is how far the program takes the robot from the start.

@@ -15,32 +15,32 @@ const (
 // Rotation is a turn of the dial in clicks: positive to the right, negative to the left.
 type Rotation int
 
-func parseRotation(line string) (Rotation, error) {
+func parseDistance(digits string) Rotation {
 	// 31 bits keep every distance inside an int, whatever its size on the platform.
+	distance, err := strconv.ParseUint(digits, 10, 31)
+	if err != nil {
+		panic(err)
+	}
+	return Rotation(distance)
+}
+
+func parseRotation(line string) Rotation {
 	if digits, ok := strings.CutPrefix(line, "R"); ok {
-		distance, err := strconv.ParseUint(digits, 10, 31)
-		return Rotation(distance), err
+		return parseDistance(digits)
 	}
 	if digits, ok := strings.CutPrefix(line, "L"); ok {
-		distance, err := strconv.ParseUint(digits, 10, 31)
-		return -Rotation(distance), err
+		return -parseDistance(digits)
 	}
-	return 0, fmt.Errorf("rotation %q starts with neither L nor R", line)
+	panic(fmt.Sprintf("rotation %q starts with neither L nor R", line))
 }
 
 // ParseRotations reads a document with one rotation per line, such as "L7" or "R250".
-func ParseRotations(document string) ([]Rotation, error) {
+func ParseRotations(document string) []Rotation {
 	var rotations []Rotation
-	number := 0
 	for line := range strings.Lines(document) {
-		number++
-		rotation, err := parseRotation(strings.TrimRight(line, "\r\n"))
-		if err != nil {
-			return nil, fmt.Errorf("line %d: %w", number, err)
-		}
-		rotations = append(rotations, rotation)
+		rotations = append(rotations, parseRotation(strings.TrimRight(line, "\r\n")))
 	}
-	return rotations, nil
+	return rotations
 }
 
 // turn returns the position the dial stops at and how many clicks of the rotation point at zero.

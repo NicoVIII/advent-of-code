@@ -9,12 +9,9 @@ import (
 	"github.com/NicoVIII/advent-of-code/solutions-ai/go/year2026/day02/robot"
 )
 
-func solve(input string) (string, error) {
-	program, err := robot.ParseProgram(strings.TrimRight(input, "\r\n"))
-	if err != nil {
-		return "", err
-	}
-	return fmt.Sprintf("%d\n%d\n", program.Distance(), program.Rearrange().Distance()), nil
+func solve(input string) string {
+	program := robot.ParseProgram(strings.TrimRight(input, "\r\n"))
+	return fmt.Sprintf("%d\n%d\n", program.Distance(), program.Rearrange().Distance())
 }
 
 func run(args []string) error {
@@ -25,11 +22,7 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
-	output, err := solve(string(input))
-	if err != nil {
-		return fmt.Errorf("%s: %w", args[0], err)
-	}
-	fmt.Print(output)
+	fmt.Print(solve(string(input)))
 	return nil
 }
 

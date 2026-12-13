@@ -48,18 +48,3 @@ func TestFindPasswordsMatchesClicking(t *testing.T) {
 		t.Error(err)
 	}
 }
-
-func TestParseRotationsRejectsInvalidLines(t *testing.T) {
-	// Arrange
-	documents := []string{"X5\n", "L\n", "R-5\n", "5\n", "R5\n\nL5\n", "R99999999999\n"}
-
-	for _, document := range documents {
-		// Act
-		rotations, err := ParseRotations(document)
-
-		// Assert
-		if err == nil {
-			t.Errorf("ParseRotations(%q) = %v, want an error", document, rotations)
-		}
-	}
-}

@@ -36,13 +36,9 @@ func TestSolve(t *testing.T) {
 			want := strings.Fields(readPuzzleFile(t, name+"-output.txt"))
 
 			// Act
-			output, err := solve(input)
+			got := strings.Fields(solve(input))
 
 			// Assert
-			if err != nil {
-				t.Fatal(err)
-			}
-			got := strings.Fields(output)
 			if len(got) != len(want) {
 				t.Fatalf("got %q, want %q", got, want)
 			}

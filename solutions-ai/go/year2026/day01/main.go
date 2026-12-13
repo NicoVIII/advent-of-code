@@ -8,16 +8,9 @@ import (
 	"github.com/NicoVIII/advent-of-code/solutions-ai/go/year2026/day01/inventory"
 )
 
-func solve(input string) (string, error) {
-	ids, err := inventory.ParseIDs(input)
-	if err != nil {
-		return "", err
-	}
-	products, err := inventory.FindProducts(ids)
-	if err != nil {
-		return "", err
-	}
-	return fmt.Sprintf("%d\n%d\n", products.MostCommon, products.LeastCommon), nil
+func solve(input string) string {
+	products := inventory.FindProducts(inventory.ParseIDs(input))
+	return fmt.Sprintf("%d\n%d\n", products.MostCommon, products.LeastCommon)
 }
 
 func run(args []string) error {
@@ -28,11 +21,7 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
-	output, err := solve(string(input))
-	if err != nil {
-		return fmt.Errorf("%s: %w", args[0], err)
-	}
-	fmt.Print(output)
+	fmt.Print(solve(string(input)))
 	return nil
 }
 
