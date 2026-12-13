@@ -1,3 +1,6 @@
+import gleam/int
+import gleam/order.{type Order}
+
 pub type Waypoint {
   Red
   Orange
@@ -37,4 +40,8 @@ pub fn distance_to_next(current: Waypoint, next next: Waypoint) -> Int {
       { value(next) - value(current) + 6 } % 6
     }
   }
+}
+
+pub fn compare(a: Waypoint, b: Waypoint) -> Order {
+  int.compare(value(a), value(b))
 }
