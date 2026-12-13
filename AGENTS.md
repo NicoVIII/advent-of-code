@@ -13,6 +13,11 @@ handwritten solutions, so any influence between the two spoils the result.
   doesn't load the deny rules. If yours was, stop and tell the maintainer.
 - **Depend on nothing in there either.** Helper libraries, scripts and configuration for agent
   solutions are written from scratch in `solutions-ai/`.
+- **Solve each puzzle independently of your solutions in other languages.** Before and while solving
+  a day, don't read that day's code or tests in another `solutions-ai/` project, nor the commits that
+  added them. Their messages describe the approach too, so limit `git log` and `git show` to your own
+  language's project, e.g. `git log -- solutions-ai/<language>`. Other days and project setup are
+  fine to read.
 - **Don't run `scripts/update_statistics.py` on this checkout.** It reads `solutions/`. The workflow
   runs it. Try changes to it on a throwaway repository, as its tests do.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
