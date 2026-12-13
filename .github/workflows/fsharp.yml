@@ -6,6 +6,9 @@ on:
       - ".github/workflows/fsharp.yml"
       - "solutions/fsharp/**"
   pull_request:
+    paths:
+      - ".github/workflows/fsharp.yml"
+      - "solutions/fsharp/**"
   workflow_dispatch:
 
 jobs:

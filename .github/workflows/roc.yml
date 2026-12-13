@@ -6,6 +6,9 @@ on:
       - ".github/workflows/roc.yml"
       - "solutions/roc/**"
   pull_request:
+    paths:
+      - ".github/workflows/roc.yml"
+      - "solutions/roc/**"
   workflow_dispatch:
 
 jobs:
