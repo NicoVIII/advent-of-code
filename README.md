@@ -24,6 +24,10 @@ In CI the workflows clone it with a read-only deploy key, stored as `PUZZLE_DATA
 
 - ... None yet :(
 
+## Statistics
+
+[Statistics](docs/statistics.md) shows how many days have a solution and how much code there is, per year and language. A workflow updates it weekly. To do it yourself, run `python3 scripts/update_statistics.py`.
+
 ## Repository structure
 
 Circles are files, sized by lines of code. Each diagram has its own scale, so sizes can't be compared between the two.

@@ -13,6 +13,8 @@ handwritten solutions, so any influence between the two spoils the result.
   doesn't load the deny rules. If yours was, stop and tell the maintainer.
 - **Depend on nothing in there either.** Helper libraries, scripts and configuration for agent
   solutions are written from scratch in `solutions-ai/`.
+- **Don't run `scripts/update_statistics.py` on this checkout.** It reads `solutions/`. The workflow
+  runs it. Try changes to it on a throwaway repository, as its tests do.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
   handwritten solutions. Name workflows `ai-<language>.yml`.
 - **Never commit puzzle texts, inputs, examples or answers to this repository**, also not inside

@@ -16,6 +16,20 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the statistics script
+        run: python3 -m unittest discover -s scripts
+      - name: Update statistics
+        run: |
+          python3 scripts/update_statistics.py
+          git add docs/statistics.md
+          if git diff --cached --quiet; then
+            echo "Statistics unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update statistics"
+          git push
       # repocarto doesn't create the folder, and git drops it when it is empty.
       - run: mkdir -p images
       # One diagram each, because repocarto only labels the folders directly below
