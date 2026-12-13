@@ -26,4 +26,12 @@ In CI the workflows clone it with a read-only deploy key, stored as `PUZZLE_DATA
 
 ## Repository structure
 
-![Diagram](images/diagram.svg)
+Circles are files, sized by lines of code. Each diagram has its own scale, so sizes can't be compared between the two.
+
+### Handwritten
+
+![Diagram of the handwritten solutions](images/solutions.svg)
+
+### AI
+
+![Diagram of the AI solutions](images/solutions-ai.svg)

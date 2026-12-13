@@ -16,13 +16,28 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Update diagram
+      # repocarto doesn't create the folder, and git drops it when it is empty.
+      - run: mkdir -p images
+      # One diagram each, because repocarto only labels the folders directly below
+      # the path, which are the languages this way.
+      - name: Update diagram of the handwritten solutions
         uses: aurelio-nakamura/repocarto@e0347b4c2d9f6553780fb60d4382cfe010c5afbc # v0.1.2
         with:
           # The action runs the latest npm release by default. Dependabot only
-          # updates the commit above, so raise this by hand along with it.
+          # updates the commit above, so raise this by hand along with it, here
+          # and in the next step.
           version: "0.1.2"
-          title: "advent-of-code"
-          output: "images/diagram.svg"
+          path: "solutions"
+          title: "solutions"
+          output: "images/solutions.svg"
           commit: "true"
-          commit_message: "Update repository diagram"
+          commit_message: "Update diagram of the handwritten solutions"
+      - name: Update diagram of the AI solutions
+        uses: aurelio-nakamura/repocarto@e0347b4c2d9f6553780fb60d4382cfe010c5afbc # v0.1.2
+        with:
+          version: "0.1.2"
+          path: "solutions-ai"
+          title: "solutions-ai"
+          output: "images/solutions-ai.svg"
+          commit: "true"
+          commit_message: "Update diagram of the AI solutions"
