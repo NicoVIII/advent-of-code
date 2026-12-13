@@ -1,0 +1,6 @@
+import gleam/function
+import solutionbase
+
+pub fn main() -> Nil {
+  solutionbase.run(function.identity, fn(_data) { "-" }, fn(_data) { "-" })
+}
