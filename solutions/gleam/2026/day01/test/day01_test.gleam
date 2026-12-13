@@ -1,4 +1,3 @@
-import gleam/function
 import gleam/option.{Some}
 import gleeunit
 
@@ -7,9 +6,9 @@ import testbase.{Solution}
 
 pub fn testset_test() {
   testbase.run_for_testset(
-    function.identity,
+    day01.preprocess,
     Some(day01.part1),
-    option.None,
+    Some(day01.part2),
     Solution(year: "2026", day: "01"),
   )
 }
