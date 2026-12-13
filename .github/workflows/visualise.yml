@@ -1,6 +1,11 @@
 name: Visualize
 
-on: workflow_dispatch
+on:
+  # GitHub disables this after 60 days without activity in the repository.
+  # Turn it back on with `gh workflow enable visualise.yml`.
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: write
