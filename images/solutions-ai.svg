@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="946" viewBox="0 0 900 946" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Codebase map of solutions-ai">
+<style>
+    .bg{fill:#ffffff}
+    .frame{stroke:#d0d7de}
+    .dir{fill:none;stroke:#d0d7de;stroke-width:1}
+    .fileln{stroke:#ffffff;stroke-opacity:.55}
+    .txt{fill:#57606a}
+    .title{fill:#1f2328}
+    .mark{fill:#57606a}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0d1117}
+      .frame{stroke:#30363d}
+      .dir{stroke:#30363d}
+      .fileln{stroke:#0d1117;stroke-opacity:.5}
+      .txt{fill:#8b949e}
+      .title{fill:#e6edf3}
+      .mark{fill:#8b949e}
+    }
+  </style>
+<title>solutions-ai — codebase map by repocarto</title>
+<rect class="bg frame" x="0.5" y="0.5" width="899" height="945" rx="8"/>
+<circle class="dir" cx="643.3" cy="395.7" r="221.3"/>
+<circle class="dir" cx="217.7" cy="515.2" r="184.2"/>
+<circle class="dir" cx="614.7" cy="346.2" r="35.9"/>
+<circle class="dir" cx="527.4" cy="447.4" r="86.6"/>
+<circle class="dir" cx="766.3" cy="340.9" r="79.5"/>
+<circle class="dir" cx="179.4" cy="391.1" r="33.2"/>
+<circle class="dir" cx="216.4" cy="561.3" r="126.6"/>
+<circle class="dir" cx="527.4" cy="447.4" r="79.5"/>
+<circle class="dir" cx="777.6" cy="340.9" r="62.6"/>
+<circle class="dir" cx="216.4" cy="561.3" r="116.2"/>
+<circle class="dir" cx="560.0" cy="447.4" r="43.0"/>
+<circle class="dir" cx="756.5" cy="340.9" r="38.0"/>
+<circle class="dir" cx="217.6" cy="591.7" r="78.7"/>
+<circle class="fileln" cx="391.7" cy="395.7" r="9.5" fill="#6a9fb5" stroke-width="1"><title>README.md</title></circle>
+<circle class="fileln" cx="599.4" cy="346.2" r="18.9" fill="#cbcb41" stroke-width="1"><title>gleam/.devcontainer/devcontainer-lock.json</title></circle>
+<circle class="fileln" cx="635.3" cy="346.2" r="14.0" fill="#cbcb41" stroke-width="1"><title>gleam/.devcontainer/devcontainer.json</title></circle>
+<circle class="fileln" cx="661.8" cy="346.2" r="7.3" fill="#f14e32" stroke-width="1"><title>gleam/.gitignore</title></circle>
+<circle class="fileln" cx="666.0" cy="372.3" r="16.9" fill="#6a9fb5" stroke-width="1"><title>gleam/README.md</title></circle>
+<circle class="fileln" cx="664.8" cy="321.8" r="15.3" fill="#9c4221" stroke-width="1"><title>gleam/gleam.toml</title></circle>
+<circle class="fileln" cx="641.4" cy="292.8" r="18.9" fill="#b0b7c3" stroke-width="1"><title>gleam/justfile</title></circle>
+<circle class="fileln" cx="638.5" cy="405.2" r="22.4" fill="#9c4221" stroke-width="1"><title>gleam/manifest.toml</title></circle>
+<circle class="fileln" cx="480.5" cy="447.4" r="29.9" fill="#b0b7c3" stroke-width="1"><title>gleam/src/year2025/day01.gleam</title></circle>
+<circle class="fileln" cx="560.0" cy="447.4" r="39.5" fill="#b0b7c3" stroke-width="1"><title>gleam/src/year2025/day01/dial.gleam</title></circle>
+<circle class="fileln" cx="698.1" cy="340.9" r="10.4" fill="#b0b7c3" stroke-width="1"><title>gleam/test/advent_of_code_test.gleam</title></circle>
+<circle class="fileln" cx="756.5" cy="340.9" r="34.9" fill="#b0b7c3" stroke-width="1"><title>gleam/test/year2025/day01/dial_test.gleam</title></circle>
+<circle class="fileln" cx="819.0" cy="340.9" r="19.4" fill="#b0b7c3" stroke-width="1"><title>gleam/test/year2025/day01_test.gleam</title></circle>
+<circle class="fileln" cx="164.1" cy="391.1" r="16.4" fill="#cbcb41" stroke-width="1"><title>go/.devcontainer/devcontainer-lock.json</title></circle>
+<circle class="fileln" cx="197.2" cy="391.1" r="14.0" fill="#cbcb41" stroke-width="1"><title>go/.devcontainer/devcontainer.json</title></circle>
+<circle class="fileln" cx="233.9" cy="391.1" r="16.9" fill="#6a9fb5" stroke-width="1"><title>go/README.md</title></circle>
+<circle class="fileln" cx="218.5" cy="414.1" r="8.5" fill="#b0b7c3" stroke-width="1"><title>go/go.mod</title></circle>
+<circle class="fileln" cx="222.5" cy="352.7" r="19.8" fill="#b0b7c3" stroke-width="1"><title>go/justfile</title></circle>
+<circle class="fileln" cx="187.2" cy="480.1" r="27.4" fill="#00add8" stroke-width="1"><title>go/year2025/day01/main.go</title></circle>
+<circle class="fileln" cx="246.6" cy="480.1" r="27.1" fill="#00add8" stroke-width="1"><title>go/year2025/day01/main_test.go</title></circle>
+<circle class="fileln" cx="180.1" cy="591.7" r="37.8" fill="#00add8" stroke-width="1"><title>go/year2025/day01/safe/safe.go</title></circle>
+<circle class="fileln" cx="258.8" cy="591.7" r="34.4" fill="#00add8" stroke-width="1"><title>go/year2025/day01/safe/safe_test.go</title></circle>
+<text class="txt" x="643.3" y="171.4" text-anchor="middle" font-size="15.0" font-weight="600">gleam</text>
+<text class="txt" x="217.7" y="328.0" text-anchor="middle" font-size="15.0" font-weight="600">go</text>
+<text class="title" x="14" y="26" font-size="16" font-weight="700">solutions-ai</text>
+<text class="mark" x="888" y="22" text-anchor="end" font-size="12" opacity="0.85">🗺 repocarto</text>
+<circle cx="19" cy="923" r="5" fill="#b0b7c3"/>
+<text class="txt" x="29" y="927" font-size="12">Other</text>
+<circle cx="81" cy="923" r="5" fill="#00add8"/>
+<text class="txt" x="91" y="927" font-size="12">Go</text>
+<circle cx="121.4" cy="923" r="5" fill="#cbcb41"/>
+<text class="txt" x="131.4" y="927" font-size="12">JSON</text>
+<circle cx="176.2" cy="923" r="5" fill="#9c4221"/>
+<text class="txt" x="186.2" y="927" font-size="12">TOML</text>
+<circle cx="231" cy="923" r="5" fill="#6a9fb5"/>
+<text class="txt" x="241" y="927" font-size="12">Markdown</text>
+<circle cx="314.6" cy="923" r="5" fill="#f14e32"/>
+<text class="txt" x="324.6" y="927" font-size="12">Git</text>
+<text class="mark" x="888" y="927" text-anchor="end" font-size="11" opacity="0.8">github.com/aurelio-nakamura/repocarto</text>
+</svg>
