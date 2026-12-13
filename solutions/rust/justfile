@@ -1,0 +1,4 @@
+[arg('day', pattern='\d{2}', help='The day to run the solution for.')]
+[arg('year', pattern='\d{4}', help='The year to run the solution for.')]
+run year day input=("../../puzzle-data/" + year + "/puzzles/" + day + "/puzzle-input.txt"):
+    cargo run --manifest-path ./{{ year }}/{{ day }}/Cargo.toml -- {{ input }}

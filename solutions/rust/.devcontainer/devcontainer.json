@@ -5,7 +5,11 @@
 	"image": "mcr.microsoft.com/devcontainers/rust:1-bullseye",
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
+	"features": {
+		"ghcr.io/NicoVIII/devcontainer-features/just:0": {
+			"version": "1.59.0"
+		}
+	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],

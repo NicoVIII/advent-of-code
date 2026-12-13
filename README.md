@@ -2,18 +2,15 @@
 
 This repository holds my solutions to the [Advent of Code](https://adventofcode.com/) puzzles.
 
-Solutions are moving from one project per year and language to one project per language that holds all years:
-
-* `solutions/<language>` is the new structure, e.g. `solutions/gleam`.
-* `<year>/solutions/<language>` is the old one, for everything not moved yet. `2022/solutions/rust/03` is the solution to the third day of 2022, written in Rust.
+There is one project per language that holds all years, in `solutions/<language>`, e.g. `solutions/gleam`.
 
 ## Handwritten and AI solutions
 
-Everything in a `solutions` folder is written by me, by hand. Solutions written by an AI agent are kept apart in the top-level `solutions-ai`, one project per language that holds all years: `solutions-ai/gleam` holds the agent's Gleam solutions. They are an experiment to see how an agent solves the puzzles with my coding standards and without access to my solutions.
+Everything in `solutions` is written by me, by hand. Solutions written by an AI agent are kept apart in `solutions-ai`, which has the same structure: `solutions-ai/gleam` holds the agent's Gleam solutions. They are an experiment to see how an agent solves the puzzles with my coding standards and without access to my solutions.
 
 ## Puzzle data
 
-Puzzle texts, inputs and expected outputs are not part of this repository, because Advent of Code [asks not to republish them](https://adventofcode.com/about). They are in a private repository, and the `inputs`, `outputs` and `puzzles` folders are symlinks into a clone of it:
+Puzzle texts, inputs and expected outputs are not part of this repository, because Advent of Code [asks not to republish them](https://adventofcode.com/about). They are in a private repository, and the `puzzles` folders are symlinks into a clone of it:
 
 ```sh
 git clone https://github.com/NicoVIII/advent-of-code-data.git puzzle-data

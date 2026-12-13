@@ -8,7 +8,6 @@ version: 2
 updates:
  - package-ecosystem: "devcontainers"
    directories:
-    - "/*/solutions/*"
     - "/solutions/*"
    schedule:
      interval: weekly

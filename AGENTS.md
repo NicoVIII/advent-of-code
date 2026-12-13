@@ -1,8 +1,8 @@
 # Agent instructions
 
-Every `solutions/` directory is handwritten by the maintainer: `<year>/solutions/`, and `solutions/`
-at the root, where they move over time. Agents work only in `solutions-ai/`, in one project per
-language that holds all years. The repository compares what an agent writes on its own with the
+Everything in `solutions/` is handwritten by the maintainer, and so is `<year>/solutions/`, its place
+in older commits. Agents work only in `solutions-ai/`, in one project per language that holds all
+years. The repository compares what an agent writes on its own with the
 handwritten solutions, so any influence between the two spoils the result.
 
 - **Never read or change anything under a `solutions/` directory**, whichever way: file tools,
