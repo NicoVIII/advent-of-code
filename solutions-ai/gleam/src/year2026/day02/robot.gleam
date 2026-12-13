@@ -1,7 +1,6 @@
 import gleam/int
 import gleam/list
 import gleam/order
-import gleam/result
 import gleam/string
 
 type Color {
@@ -18,30 +17,26 @@ pub opaque type Program {
   Program(colors: List(Color))
 }
 
-pub type ParseError {
-  UnknownColor(letter: String)
-}
-
 const start = Red
 
-fn parse_color(letter: String) -> Result(Color, ParseError) {
+fn parse_color(letter: String) -> Color {
   case letter {
-    "r" -> Ok(Red)
-    "o" -> Ok(Orange)
-    "y" -> Ok(Yellow)
-    "g" -> Ok(Green)
-    "b" -> Ok(Blue)
-    "v" -> Ok(Violet)
-    _ -> Error(UnknownColor(letter))
+    "r" -> Red
+    "o" -> Orange
+    "y" -> Yellow
+    "g" -> Green
+    "b" -> Blue
+    "v" -> Violet
+    _ -> panic as { "Unknown color: " <> letter }
   }
 }
 
-pub fn parse(document: String) -> Result(Program, ParseError) {
+pub fn parse(document: String) -> Program {
   document
   |> string.trim_end
   |> string.to_graphemes
-  |> list.try_map(parse_color)
-  |> result.map(Program)
+  |> list.map(parse_color)
+  |> Program
 }
 
 fn position(color: Color) -> Int {

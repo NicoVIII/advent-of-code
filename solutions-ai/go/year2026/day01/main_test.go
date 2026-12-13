@@ -26,12 +26,9 @@ func TestSolve(t *testing.T) {
 			want := readPuzzleFile(t, name+"-output.txt")
 
 			// Act
-			got, err := solve(input)
+			got := solve(input)
 
 			// Assert
-			if err != nil {
-				t.Fatal(err)
-			}
 			if strings.TrimSpace(got) != strings.TrimSpace(want) {
 				t.Errorf("got %q, want %q", got, want)
 			}

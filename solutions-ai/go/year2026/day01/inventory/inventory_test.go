@@ -34,49 +34,13 @@ func TestFindProductsMultipliesBothEndsOfTheRanking(t *testing.T) {
 		}
 
 		// Act
-		got, err := FindProducts(shuffledContainers(idsByCount, random))
+		got := FindProducts(shuffledContainers(idsByCount, random))
 
 		// Assert
-		return err == nil && got == want
+		return got == want
 	}
 
 	if err := quick.Check(matches, &quick.Config{MaxCount: 1000}); err != nil {
 		t.Error(err)
-	}
-}
-
-func TestFindProductsRejectsAmbiguousLists(t *testing.T) {
-	tests := map[string][]ID{
-		"no IDs":                 {},
-		"too few different IDs":  {1, 2, 2},
-		"tie among least common": {1, 2, 3, 4, 5, 5},
-		"tie among most common":  {1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6},
-	}
-
-	for name, ids := range tests {
-		t.Run(name, func(t *testing.T) {
-			// Act
-			products, err := FindProducts(ids)
-
-			// Assert
-			if err == nil {
-				t.Errorf("FindProducts(%v) = %v, want an error", ids, products)
-			}
-		})
-	}
-}
-
-func TestParseIDsRejectsInvalidLines(t *testing.T) {
-	// Arrange
-	lists := []string{"x\n", "-5\n", "5\n\n6\n", "5 6\n", "99999999999\n"}
-
-	for _, list := range lists {
-		// Act
-		ids, err := ParseIDs(list)
-
-		// Assert
-		if err == nil {
-			t.Errorf("ParseIDs(%q) = %v, want an error", list, ids)
-		}
 	}
 }

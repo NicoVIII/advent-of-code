@@ -11,8 +11,7 @@ fn read(file: String) -> String {
 }
 
 fn solve(file: String) -> List(String) {
-  let assert Ok(answers) = day02.solve(read(file))
-  string.split(answers, "\n")
+  day02.solve(read(file)) |> string.split("\n")
 }
 
 /// The recorded answers, with "-" for a part the puzzle gives no answer for.

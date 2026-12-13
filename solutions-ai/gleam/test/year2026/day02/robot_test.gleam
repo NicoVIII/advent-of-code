@@ -2,13 +2,12 @@ import gleam/int
 import gleam/list
 import gleam/string
 import qcheck
-import year2026/day02/robot.{UnknownColor}
+import year2026/day02/robot
 
 const pattern = ["r", "o", "y", "g", "b", "v"]
 
 fn program(letters: List(String)) -> robot.Program {
-  let assert Ok(program) = robot.parse(string.concat(letters))
-  program
+  robot.parse(string.concat(letters))
 }
 
 fn letters() -> qcheck.Generator(List(String)) {
@@ -76,10 +75,4 @@ pub fn rearranged_always_moves_furthest_test() {
 
   assert robot.travel(robot.rearrange(program(letters)))
     == walk_furthest(ahead_of_start, letters)
-}
-
-pub fn rejects_unknown_colors_test() {
-  use letter <- list.each(["x", "R", " ", "\n"])
-
-  assert robot.parse("r" <> letter <> "b") == Error(UnknownColor(letter))
 }

@@ -2,12 +2,10 @@ import gleam/int
 import gleam/list
 import gleam/string
 import qcheck
-import year2026/day01/inventory.{FewerThanThreeIds, InvalidId, TiedForThirdPlace}
+import year2026/day01/inventory
 
 fn inventory(ids: List(Int)) -> inventory.Inventory {
-  let document = ids |> list.map(int.to_string) |> string.join("\n")
-  let assert Ok(inventory) = inventory.parse(document)
-  inventory
+  ids |> list.map(int.to_string) |> string.join("\n") |> inventory.parse
 }
 
 /// Strictly increasing, so that no IDs tie.
@@ -34,32 +32,13 @@ pub fn multiplies_the_three_ids_at_each_end_test() {
   let inventory = inventory(containers)
 
   assert inventory.multiply_least_common(inventory)
-    == Ok(int.product(list.take(ids, 3)))
+    == int.product(list.take(ids, 3))
   assert inventory.multiply_most_common(inventory)
-    == Ok(int.product(list.take(list.reverse(ids), 3)))
+    == int.product(list.take(list.reverse(ids), 3))
 }
 
 pub fn accepts_ties_within_the_three_test() {
   let inventory = inventory([2, 3, 5, 7, 7])
 
-  assert inventory.multiply_least_common(inventory) == Ok(30)
-}
-
-pub fn rejects_ties_for_the_third_place_test() {
-  let inventory = inventory([2, 3, 5, 7, 7])
-
-  assert inventory.multiply_most_common(inventory) == Error(TiedForThirdPlace)
-}
-
-pub fn rejects_fewer_than_three_ids_test() {
-  let inventory = inventory([2, 3, 3])
-
-  assert inventory.multiply_most_common(inventory) == Error(FewerThanThreeIds)
-  assert inventory.multiply_least_common(inventory) == Error(FewerThanThreeIds)
-}
-
-pub fn rejects_invalid_ids_test() {
-  use line <- list.each(["", "x", "-5", "1 2"])
-
-  assert inventory.parse("1\n" <> line <> "\n2") == Error(InvalidId(line))
+  assert inventory.multiply_least_common(inventory) == 30
 }

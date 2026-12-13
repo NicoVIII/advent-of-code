@@ -54,18 +54,3 @@ func TestRearrangeAlwaysPicksTheFurthestInstruction(t *testing.T) {
 		t.Error(err)
 	}
 }
-
-func TestParseProgramRejectsUnknownColors(t *testing.T) {
-	// Arrange
-	programs := []string{"rox", "R", "r o", "r\no"}
-
-	for _, letters := range programs {
-		// Act
-		program, err := ParseProgram(letters)
-
-		// Assert
-		if err == nil {
-			t.Errorf("ParseProgram(%q) = %v, want an error", letters, program)
-		}
-	}
-}

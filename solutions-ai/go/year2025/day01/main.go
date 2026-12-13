@@ -8,13 +8,9 @@ import (
 	"github.com/NicoVIII/advent-of-code/solutions-ai/go/year2025/day01/safe"
 )
 
-func solve(input string) (string, error) {
-	rotations, err := safe.ParseRotations(input)
-	if err != nil {
-		return "", err
-	}
-	passwords := safe.FindPasswords(rotations)
-	return fmt.Sprintf("%d\n%d\n", passwords.ZeroStops, passwords.ZeroClicks), nil
+func solve(input string) string {
+	passwords := safe.FindPasswords(safe.ParseRotations(input))
+	return fmt.Sprintf("%d\n%d\n", passwords.ZeroStops, passwords.ZeroClicks)
 }
 
 func run(args []string) error {
@@ -25,11 +21,7 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
-	output, err := solve(string(input))
-	if err != nil {
-		return fmt.Errorf("%s: %w", args[0], err)
-	}
-	fmt.Print(output)
+	fmt.Print(solve(string(input)))
 	return nil
 }
 

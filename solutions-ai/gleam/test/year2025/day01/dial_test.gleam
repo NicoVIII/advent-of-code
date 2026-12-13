@@ -2,7 +2,7 @@ import gleam/int
 import gleam/list
 import gleam/string
 import qcheck
-import year2025/day01/dial.{InvalidRotation, ZeroCount}
+import year2025/day01/dial.{ZeroCount}
 
 /// A turn as its step per click and its number of clicks.
 type Turn =
@@ -55,13 +55,7 @@ pub fn counts_like_clicking_one_by_one_test() {
   use turns <- qcheck.given(turns())
   let document = turns |> list.map(to_line) |> string.join("\n")
 
-  let assert Ok(rotations) = dial.parse(document)
+  let rotations = dial.parse(document)
 
   assert dial.count_zeros(rotations) == count_by_clicking(turns)
-}
-
-pub fn rejects_invalid_rotations_test() {
-  use line <- list.each(["", "X5", "L", "5", "Rx", "R-5", "r5"])
-
-  assert dial.parse("R1\n" <> line <> "\nL1") == Error(InvalidRotation(line))
 }
