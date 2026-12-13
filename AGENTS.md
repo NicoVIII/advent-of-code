@@ -18,6 +18,11 @@ handwritten solutions, so any influence between the two spoils the result.
   added them. Their messages describe the approach too, so limit `git log` and `git show` to your own
   language's project, e.g. `git log -- solutions-ai/<language>`. Other days and project setup are
   fine to read.
+- **Assume valid puzzle input and crash where it isn't.** This narrows the "errors are values"
+  standard: input that breaks the puzzle's rules is a bug, not an expected failure. Don't thread error
+  types through for it and write no tests for it. Never skip or default such input, since that hides
+  parser bugs behind a wrong answer. An outcome the puzzle itself allows, such as no path found, stays
+  a value.
 - **Don't run `scripts/update_statistics.py` on this checkout.** It reads `solutions/`. The workflow
   runs it. Try changes to it on a throwaway repository, as its tests do.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
