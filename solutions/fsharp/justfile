@@ -1,8 +1,26 @@
+_clean_dir dir:
+    if [ -d "{{ dir }}" ]; then rm -r "{{ dir }}"; fi
+
+[arg('day', pattern='\d{2}', help='The day to restore the solution for.')]
+[arg('year', pattern='\d{4}', help='The year to restore the solution for.')]
+clean year day:
+    just _clean_dir "{{ year }}/{{ day }}/src/bin"
+    just _clean_dir "{{ year }}/{{ day }}/src/obj"
+    just _clean_dir "{{ year }}/{{ day }}/test/bin"
+    just _clean_dir "{{ year }}/{{ day }}/test/obj"
+
+[arg('day', pattern='\d{2}', help='The day to restore the solution for.')]
+[arg('year', pattern='\d{4}', help='The year to restore the solution for.')]
+restore year day:
+    dotnet restore {{ year }}/{{ day }}/test
+
 [arg('day', pattern='\d{2}', help='The day to run the solution for.')]
 [arg('year', pattern='\d{4}', help='The year to run the solution for.')]
 run year day input=("../../puzzle-data/" + year + "/puzzles/" + day + "/puzzle-input.txt"):
     dotnet run --project {{ year }}/{{ day }}/src -- {{ input }}
 
+[arg('day', pattern='\d{2}', help='The day to test the solution for.')]
+[arg('year', pattern='\d{4}', help='The year to test the solution for.')]
 test year day:
     dotnet run --project {{ year }}/{{ day }}/test
 
