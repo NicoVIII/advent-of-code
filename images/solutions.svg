@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="946" viewBox="0 0 900 946" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Codebase map of solutions">
+<style>
+    .bg{fill:#ffffff}
+    .frame{stroke:#d0d7de}
+    .dir{fill:none;stroke:#d0d7de;stroke-width:1}
+    .fileln{stroke:#ffffff;stroke-opacity:.55}
+    .txt{fill:#57606a}
+    .title{fill:#1f2328}
+    .mark{fill:#57606a}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0d1117}
+      .frame{stroke:#30363d}
+      .dir{stroke:#30363d}
+      .fileln{stroke:#0d1117;stroke-opacity:.5}
+      .txt{fill:#8b949e}
+      .title{fill:#e6edf3}
+      .mark{fill:#8b949e}
+    }
+  </style>
+<title>solutions — codebase map by repocarto</title>
+<rect class="bg frame" x="0.5" y="0.5" width="899" height="945" rx="8"/>
+<circle class="dir" cx="270.2" cy="450.0" r="240.5"/>
+<circle class="dir" cx="712.2" cy="450.0" r="165.0"/>
+<circle class="dir" cx="543.2" cy="618.1" r="53.6"/>
+<circle class="dir" cx="554.5" cy="196.6" r="108.9"/>
+<circle class="dir" cx="308.8" cy="374.1" r="4.5"/>
+<circle class="dir" cx="326.2" cy="374.1" r="11.5"/>
+<circle class="dir" cx="397.6" cy="335.0" r="63.2"/>
+<circle class="dir" cx="209.1" cy="504.3" r="145.7"/>
+<circle class="dir" cx="437.5" cy="470.1" r="66.1"/>
+<circle class="dir" cx="252.8" cy="334.4" r="15.1"/>
+<circle class="dir" cx="690.5" cy="407.4" r="11.8"/>
+<circle class="dir" cx="784.4" cy="407.4" r="74.4"/>
+<circle class="dir" cx="642.3" cy="491.2" r="76.9"/>
+<circle class="dir" cx="682.8" cy="340.9" r="37.0"/>
+<circle class="dir" cx="522.1" cy="622.2" r="13.3"/>
+<circle class="dir" cx="556.7" cy="596.8" r="26.1"/>
+<circle class="dir" cx="479.5" cy="135.3" r="11.1"/>
+<circle class="dir" cx="563.8" cy="204.2" r="88.8"/>
+<circle class="dir" cx="363.5" cy="335.0" r="26.7"/>
+<circle class="dir" cx="426.7" cy="335.0" r="31.3"/>
+<circle class="dir" cx="166.7" cy="502.3" r="31.0"/>
+<circle class="dir" cx="240.4" cy="502.3" r="36.7"/>
+<circle class="dir" cx="197.2" cy="567.9" r="35.4"/>
+<circle class="dir" cx="197.4" cy="439.8" r="32.9"/>
+<circle class="dir" cx="275.6" cy="426.6" r="39.9"/>
+<circle class="dir" cx="122.0" cy="443.9" r="36.5"/>
+<circle class="dir" cx="279.7" cy="577.0" r="40.7"/>
+<circle class="dir" cx="312.5" cy="493.2" r="29.9"/>
+<circle class="dir" cx="405.7" cy="470.1" r="31.5"/>
+<circle class="dir" cx="471.8" cy="470.1" r="29.1"/>
+<circle class="dir" cx="765.3" cy="408.9" r="18.3"/>
+<circle class="dir" cx="806.5" cy="408.9" r="19.5"/>
+<circle class="dir" cx="784.4" cy="453.4" r="26.1"/>
+<circle class="dir" cx="784.4" cy="362.8" r="27.4"/>
+<circle class="dir" cx="606.1" cy="484.6" r="36.8"/>
+<circle class="dir" cx="682.5" cy="484.6" r="33.2"/>
+<circle class="dir" cx="647.7" cy="539.3" r="26.2"/>
+<circle class="dir" cx="661.3" cy="340.9" r="14.2"/>
+<circle class="dir" cx="698.3" cy="340.9" r="19.7"/>
+<circle class="dir" cx="542.7" cy="593.9" r="10.9"/>
+<circle class="dir" cx="568.5" cy="593.9" r="12.8"/>
+<circle class="dir" cx="553.7" cy="612.7" r="9.1"/>
+<circle class="dir" cx="522.9" cy="193.4" r="17.9"/>
+<circle class="dir" cx="564.9" cy="193.4" r="20.5"/>
+<circle class="dir" cx="541.0" cy="230.6" r="20.1"/>
+<circle class="dir" cx="541.2" cy="159.8" r="17.2"/>
+<circle class="dir" cx="585.1" cy="149.0" r="24.3"/>
+<circle class="dir" cx="505.8" cy="161.4" r="15.3"/>
+<circle class="dir" cx="589.2" cy="235.8" r="24.4"/>
+<circle class="dir" cx="607.7" cy="190.3" r="18.9"/>
+<circle class="dir" cx="498.9" cy="225.5" r="18.8"/>
+<circle class="dir" cx="631.9" cy="221.2" r="17.1"/>
+<circle class="dir" cx="352.8" cy="335.0" r="14.7"/>
+<circle class="dir" cx="379.5" cy="335.0" r="9.8"/>
+<circle class="dir" cx="416.0" cy="335.0" r="18.9"/>
+<circle class="dir" cx="447.3" cy="335.0" r="9.8"/>
+<circle class="dir" cx="151.7" cy="502.3" r="14.7"/>
+<circle class="dir" cx="182.7" cy="502.3" r="13.7"/>
+<circle class="dir" cx="221.7" cy="502.3" r="16.5"/>
+<circle class="dir" cx="258.4" cy="502.3" r="17.1"/>
+<circle class="dir" cx="180.8" cy="567.9" r="17.4"/>
+<circle class="dir" cx="216.1" cy="567.9" r="15.1"/>
+<circle class="dir" cx="181.7" cy="439.8" r="15.7"/>
+<circle class="dir" cx="214.6" cy="439.8" r="14.4"/>
+<circle class="dir" cx="264.3" cy="426.6" r="26.2"/>
+<circle class="dir" cx="304.2" cy="426.6" r="10.4"/>
+<circle class="dir" cx="103.5" cy="443.9" r="16.5"/>
+<circle class="dir" cx="140.0" cy="443.9" r="17.0"/>
+<circle class="dir" cx="268.0" cy="577.0" r="26.7"/>
+<circle class="dir" cx="308.8" cy="577.0" r="10.7"/>
+<circle class="dir" cx="301.1" cy="493.2" r="17.1"/>
+<circle class="dir" cx="331.1" cy="493.2" r="10.4"/>
+<circle class="dir" cx="393.3" cy="470.1" r="17.5"/>
+<circle class="dir" cx="424.8" cy="470.1" r="11.4"/>
+<circle class="dir" cx="459.4" cy="470.1" r="15.3"/>
+<circle class="dir" cx="488.5" cy="470.1" r="11.4"/>
+<circle class="dir" cx="760.8" cy="401.1" r="8.6"/>
+<circle class="dir" cx="776.0" cy="402.7" r="5.4"/>
+<circle class="dir" cx="802.8" cy="401.1" r="10.0"/>
+<circle class="dir" cx="819.3" cy="404.4" r="5.4"/>
+<circle class="dir" cx="783.1" cy="445.0" r="16.2"/>
+<circle class="dir" cx="803.9" cy="456.4" r="5.6"/>
+<circle class="dir" cx="783.1" cy="354.7" r="17.6"/>
+<circle class="dir" cx="804.2" cy="368.2" r="5.4"/>
+<circle class="dir" cx="594.4" cy="477.9" r="21.4"/>
+<circle class="dir" cx="626.4" cy="496.2" r="12.4"/>
+<circle class="dir" cx="672.1" cy="479.0" r="19.6"/>
+<circle class="dir" cx="701.3" cy="494.8" r="10.9"/>
+<circle class="dir" cx="646.5" cy="531.2" r="16.5"/>
+<circle class="dir" cx="667.0" cy="543.4" r="5.4"/>
+<circle class="dir" cx="661.2" cy="333.5" r="6.2"/>
+<circle class="dir" cx="697.4" cy="333.3" r="11.1"/>
+<circle class="dir" cx="526.1" cy="198.9" r="10.6"/>
+<circle class="dir" cx="564.1" cy="197.0" r="15.4"/>
+<circle class="dir" cx="542.8" cy="235.4" r="13.7"/>
+<circle class="dir" cx="543.2" cy="164.5" r="11.1"/>
+<circle class="dir" cx="587.9" cy="154.7" r="16.5"/>
+<circle class="dir" cx="509.3" cy="166.7" r="8.3"/>
+<circle class="dir" cx="588.5" cy="239.5" r="18.9"/>
+<circle class="dir" cx="606.9" cy="193.9" r="13.9"/>
+<circle class="dir" cx="498.1" cy="229.1" r="13.9"/>
+<circle class="dir" cx="631.0" cy="224.8" r="12.3"/>
+<circle class="fileln" cx="308.8" cy="374.1" r="4.1" fill="#cbcb41" stroke-width="0.5"><title>fsharp/.config/dotnet-tools.json</title></circle>
+<circle class="fileln" cx="318.6" cy="374.1" r="3.6" fill="#cbcb41" stroke-width="0.5"><title>fsharp/.devcontainer/devcontainer-lock.json</title></circle>
+<circle class="fileln" cx="330.2" cy="374.1" r="6.9" fill="#cbcb41" stroke-width="1"><title>fsharp/.devcontainer/devcontainer.json</title></circle>
+<circle class="fileln" cx="312.6" cy="380.5" r="2.3" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/.editorconfig</title></circle>
+<circle class="fileln" cx="301.7" cy="342.7" r="25.1" fill="#f14e32" stroke-width="1"><title>fsharp/.gitignore</title></circle>
+<circle class="fileln" cx="348.0" cy="335.0" r="9.1" fill="#b845fc" stroke-width="1"><title>fsharp/2022/01/src/Program.fs</title></circle>
+<circle class="fileln" cx="362.7" cy="335.0" r="4.4" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2022/01/src/day01.fsproj</title></circle>
+<circle class="fileln" cx="374.9" cy="335.0" r="4.7" fill="#b845fc" stroke-width="0.5"><title>fsharp/2022/01/test/Program.fs</title></circle>
+<circle class="fileln" cx="384.7" cy="335.0" r="4.3" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2022/01/test/day01.Test.fsproj</title></circle>
+<circle class="fileln" cx="411.2" cy="335.0" r="12.9" fill="#b845fc" stroke-width="1"><title>fsharp/2022/02/src/Program.fs</title></circle>
+<circle class="fileln" cx="430.1" cy="335.0" r="4.4" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2022/02/src/day02.fsproj</title></circle>
+<circle class="fileln" cx="442.6" cy="335.0" r="4.7" fill="#b845fc" stroke-width="0.5"><title>fsharp/2022/02/test/Program.fs</title></circle>
+<circle class="fileln" cx="452.4" cy="335.0" r="4.3" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2022/02/test/day02.Test.fsproj</title></circle>
+<circle class="fileln" cx="142.7" cy="498.5" r="4.6" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/01/src/Day01.fsproj</title></circle>
+<circle class="fileln" cx="156.4" cy="498.5" r="8.0" fill="#b845fc" stroke-width="1"><title>fsharp/2023/01/src/Functions.fs</title></circle>
+<circle class="fileln" cx="146.1" cy="509.0" r="5.5" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/01/src/Program.fs</title></circle>
+<circle class="fileln" cx="173.8" cy="502.3" r="4.4" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/01/test/Day01.Test.fsproj</title></circle>
+<circle class="fileln" cx="187.5" cy="502.3" r="8.2" fill="#b845fc" stroke-width="1"><title>fsharp/2023/01/test/Main.fs</title></circle>
+<circle class="fileln" cx="211.6" cy="497.6" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/02/src/Day02.fsproj</title></circle>
+<circle class="fileln" cx="226.6" cy="497.6" r="9.0" fill="#b845fc" stroke-width="1"><title>fsharp/2023/02/src/Functions.fs</title></circle>
+<circle class="fileln" cx="214.7" cy="509.1" r="6.1" fill="#b845fc" stroke-width="1"><title>fsharp/2023/02/src/Program.fs</title></circle>
+<circle class="fileln" cx="215.8" cy="490.6" r="2.8" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/02/src/Types.fs</title></circle>
+<circle class="fileln" cx="246.1" cy="502.3" r="4.4" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/02/test/Day02.Test.fsproj</title></circle>
+<circle class="fileln" cx="263.2" cy="502.3" r="11.3" fill="#b845fc" stroke-width="1"><title>fsharp/2023/02/test/Main.fs</title></circle>
+<circle class="fileln" cx="250.0" cy="508.1" r="2.0" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/02/test/paket.references</title></circle>
+<circle class="fileln" cx="168.7" cy="565.5" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/03/src/Day03.fsproj</title></circle>
+<circle class="fileln" cx="185.7" cy="565.5" r="10.9" fill="#b845fc" stroke-width="1"><title>fsharp/2023/03/src/Functions.fs</title></circle>
+<circle class="fileln" cx="171.7" cy="575.7" r="5.0" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/03/src/Program.fs</title></circle>
+<circle class="fileln" cx="172.4" cy="557.5" r="3.4" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/03/src/Types.fs</title></circle>
+<circle class="fileln" cx="206.2" cy="567.9" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/03/test/Day03.Test.fsproj</title></circle>
+<circle class="fileln" cx="221.3" cy="567.9" r="9.1" fill="#b845fc" stroke-width="1"><title>fsharp/2023/03/test/Main.fs</title></circle>
+<circle class="fileln" cx="171.9" cy="435.9" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/04/src/Day04.fsproj</title></circle>
+<circle class="fileln" cx="186.5" cy="435.9" r="8.7" fill="#b845fc" stroke-width="1"><title>fsharp/2023/04/src/Functions.fs</title></circle>
+<circle class="fileln" cx="175.2" cy="446.7" r="5.7" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/04/src/Program.fs</title></circle>
+<circle class="fileln" cx="176.3" cy="429.6" r="2.3" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/04/src/Types.fs</title></circle>
+<circle class="fileln" cx="205.3" cy="439.8" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/04/test/Day04.Test.fsproj</title></circle>
+<circle class="fileln" cx="219.7" cy="439.8" r="8.5" fill="#b845fc" stroke-width="1"><title>fsharp/2023/04/test/Main.fs</title></circle>
+<circle class="fileln" cx="254.0" cy="431.4" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/05/src/Day05.fsproj</title></circle>
+<circle class="fileln" cx="274.3" cy="431.4" r="13.9" fill="#b845fc" stroke-width="1"><title>fsharp/2023/05/src/Functions.fs</title></circle>
+<circle class="fileln" cx="255.6" cy="443.6" r="6.6" fill="#b845fc" stroke-width="1"><title>fsharp/2023/05/src/Program.fs</title></circle>
+<circle class="fileln" cx="253.8" cy="415.4" r="10.0" fill="#b845fc" stroke-width="1"><title>fsharp/2023/05/src/Types.fs</title></circle>
+<circle class="fileln" cx="298.7" cy="426.6" r="4.4" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/05/test/Day05.Test.fsproj</title></circle>
+<circle class="fileln" cx="309.0" cy="426.6" r="5.1" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/05/test/Main.fs</title></circle>
+<circle class="fileln" cx="92.8" cy="441.2" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/06/src/Day06.fsproj</title></circle>
+<circle class="fileln" cx="108.6" cy="441.2" r="9.8" fill="#b845fc" stroke-width="1"><title>fsharp/2023/06/src/Functions.fs</title></circle>
+<circle class="fileln" cx="95.9" cy="451.6" r="5.2" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/06/src/Program.fs</title></circle>
+<circle class="fileln" cx="96.6" cy="433.2" r="3.4" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/06/src/Types.fs</title></circle>
+<circle class="fileln" cx="127.8" cy="443.9" r="4.4" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/06/test/Day06.Test.fsproj</title></circle>
+<circle class="fileln" cx="144.8" cy="443.9" r="11.1" fill="#b845fc" stroke-width="1"><title>fsharp/2023/06/test/Main.fs</title></circle>
+<circle class="fileln" cx="265.0" cy="585.0" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/07/src/Day07.fsproj</title></circle>
+<circle class="fileln" cx="277.5" cy="585.0" r="6.8" fill="#b845fc" stroke-width="1"><title>fsharp/2023/07/src/Functions.fs</title></circle>
+<circle class="fileln" cx="268.9" cy="596.6" r="6.5" fill="#b845fc" stroke-width="1"><title>fsharp/2023/07/src/Program.fs</title></circle>
+<circle class="fileln" cx="267.5" cy="565.2" r="13.7" fill="#b845fc" stroke-width="1"><title>fsharp/2023/07/src/Types.fs</title></circle>
+<circle class="fileln" cx="303.2" cy="577.0" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/07/test/Day07.Test.fsproj</title></circle>
+<circle class="fileln" cx="313.9" cy="577.0" r="5.1" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/07/test/Main.fs</title></circle>
+<circle class="fileln" cx="296.2" cy="490.8" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/08/src/Day08.fsproj</title></circle>
+<circle class="fileln" cx="309.6" cy="490.8" r="7.6" fill="#b845fc" stroke-width="1"><title>fsharp/2023/08/src/Functions.fs</title></circle>
+<circle class="fileln" cx="299.6" cy="502.8" r="6.8" fill="#b845fc" stroke-width="1"><title>fsharp/2023/08/src/Program.fs</title></circle>
+<circle class="fileln" cx="300.2" cy="481.3" r="4.7" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/08/src/Types.fs</title></circle>
+<circle class="fileln" cx="325.5" cy="493.2" r="4.4" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2023/08/test/Day08.Test.fsproj</title></circle>
+<circle class="fileln" cx="335.9" cy="493.2" r="5.1" fill="#b845fc" stroke-width="0.5"><title>fsharp/2023/08/test/Main.fs</title></circle>
+<circle class="fileln" cx="380.9" cy="470.1" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2025/01/src/Day01.fsproj</title></circle>
+<circle class="fileln" cx="398.4" cy="470.1" r="11.4" fill="#b845fc" stroke-width="1"><title>fsharp/2025/01/src/Program.fs</title></circle>
+<circle class="fileln" cx="419.4" cy="470.1" r="5.5" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2025/01/test/Day01.Test.fsproj</title></circle>
+<circle class="fileln" cx="430.8" cy="470.1" r="5.0" fill="#b845fc" stroke-width="0.5"><title>fsharp/2025/01/test/Main.fs</title></circle>
+<circle class="fileln" cx="449.2" cy="470.1" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2025/02/src/Day02.fsproj</title></circle>
+<circle class="fileln" cx="464.5" cy="470.1" r="9.3" fill="#b845fc" stroke-width="1"><title>fsharp/2025/02/src/Program.fs</title></circle>
+<circle class="fileln" cx="483.1" cy="470.1" r="5.5" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/2025/02/test/Day02.Test.fsproj</title></circle>
+<circle class="fileln" cx="494.5" cy="470.1" r="5.0" fill="#b845fc" stroke-width="0.5"><title>fsharp/2025/02/test/Main.fs</title></circle>
+<circle class="fileln" cx="325.5" cy="321.5" r="4.1" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/Directory.Packages.props</title></circle>
+<circle class="fileln" cx="272.7" cy="354.4" r="3.6" fill="#6a9fb5" stroke-width="0.5"><title>fsharp/README.md</title></circle>
+<circle class="fileln" cx="270.0" cy="346.4" r="4.1" fill="#cbcb41" stroke-width="0.5"><title>fsharp/dotnet-tools.json</title></circle>
+<circle class="fileln" cx="326.1" cy="310.4" r="6.1" fill="#b0b7c3" stroke-width="1"><title>fsharp/justfile</title></circle>
+<circle class="fileln" cx="316.7" cy="315.2" r="3.6" fill="#89e051" stroke-width="0.5"><title>fsharp/test-all.sh</title></circle>
+<circle class="fileln" cx="247.4" cy="334.4" r="8.9" fill="#b845fc" stroke-width="1"><title>fsharp/testBase/Library.fs</title></circle>
+<circle class="fileln" cx="262.5" cy="334.4" r="5.0" fill="#b0b7c3" stroke-width="0.5"><title>fsharp/testBase/testBase.fsproj</title></circle>
+<circle class="fileln" cx="683.5" cy="407.4" r="4.4" fill="#cbcb41" stroke-width="0.5"><title>gleam/.devcontainer/devcontainer-lock.json</title></circle>
+<circle class="fileln" cx="695.3" cy="407.4" r="6.4" fill="#cbcb41" stroke-width="1"><title>gleam/.devcontainer/devcontainer.json</title></circle>
+<circle class="fileln" cx="761.5" cy="413.3" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/2024/day01/.gitignore</title></circle>
+<circle class="fileln" cx="770.4" cy="413.3" r="5.6" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day01/gleam.toml</title></circle>
+<circle class="fileln" cx="762.3" cy="421.4" r="5.0" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day01/manifest.toml</title></circle>
+<circle class="fileln" cx="760.8" cy="401.1" r="7.9" fill="#b0b7c3" stroke-width="1"><title>gleam/2024/day01/src/day01.gleam</title></circle>
+<circle class="fileln" cx="776.0" cy="402.7" r="5.0" fill="#b0b7c3" stroke-width="0.5"><title>gleam/2024/day01/test/day01_test.gleam</title></circle>
+<circle class="fileln" cx="804.1" cy="414.6" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/2024/day02/.gitignore</title></circle>
+<circle class="fileln" cx="813.0" cy="414.6" r="5.6" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day02/gleam.toml</title></circle>
+<circle class="fileln" cx="804.9" cy="422.8" r="5.0" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day02/manifest.toml</title></circle>
+<circle class="fileln" cx="802.8" cy="401.1" r="9.1" fill="#b0b7c3" stroke-width="1"><title>gleam/2024/day02/src/day02.gleam</title></circle>
+<circle class="fileln" cx="819.3" cy="404.4" r="5.0" fill="#b0b7c3" stroke-width="0.5"><title>gleam/2024/day02/test/day02_test.gleam</title></circle>
+<circle class="fileln" cx="786.8" cy="465.1" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/2024/day03/.gitignore</title></circle>
+<circle class="fileln" cx="795.5" cy="465.1" r="5.5" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day03/gleam.toml</title></circle>
+<circle class="fileln" cx="787.5" cy="473.6" r="5.2" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day03/manifest.toml</title></circle>
+<circle class="fileln" cx="783.1" cy="445.0" r="14.8" fill="#b0b7c3" stroke-width="1"><title>gleam/2024/day03/src/day03.gleam</title></circle>
+<circle class="fileln" cx="803.9" cy="456.4" r="5.1" fill="#b0b7c3" stroke-width="0.5"><title>gleam/2024/day03/test/day03_test.gleam</title></circle>
+<circle class="fileln" cx="787.1" cy="376.3" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/2024/day04/.gitignore</title></circle>
+<circle class="fileln" cx="795.7" cy="376.3" r="5.4" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day04/gleam.toml</title></circle>
+<circle class="fileln" cx="787.9" cy="384.5" r="5.0" fill="#9c4221" stroke-width="0.5"><title>gleam/2024/day04/manifest.toml</title></circle>
+<circle class="fileln" cx="783.1" cy="354.7" r="16.1" fill="#b0b7c3" stroke-width="1"><title>gleam/2024/day04/src/day04.gleam</title></circle>
+<circle class="fileln" cx="804.2" cy="368.2" r="5.0" fill="#b0b7c3" stroke-width="0.5"><title>gleam/2024/day04/test/day04_test.gleam</title></circle>
+<circle class="fileln" cx="599.9" cy="503.5" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/2025/day01/.gitignore</title></circle>
+<circle class="fileln" cx="608.5" cy="503.5" r="5.4" fill="#9c4221" stroke-width="0.5"><title>gleam/2025/day01/gleam.toml</title></circle>
+<circle class="fileln" cx="600.7" cy="511.6" r="5.0" fill="#9c4221" stroke-width="0.5"><title>gleam/2025/day01/manifest.toml</title></circle>
+<circle class="fileln" cx="583.8" cy="469.2" r="6.1" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day01/src/clicks.gleam</title></circle>
+<circle class="fileln" cx="601.0" cy="469.2" r="9.6" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day01/src/day01.gleam</title></circle>
+<circle class="fileln" cx="588.1" cy="486.3" r="10.0" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day01/src/dial.gleam</title></circle>
+<circle class="fileln" cx="626.4" cy="496.2" r="11.4" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day01/test/day01_test.gleam</title></circle>
+<circle class="fileln" cx="676.9" cy="502.7" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/2025/day02/.gitignore</title></circle>
+<circle class="fileln" cx="685.5" cy="502.7" r="5.4" fill="#9c4221" stroke-width="0.5"><title>gleam/2025/day02/gleam.toml</title></circle>
+<circle class="fileln" cx="677.7" cy="510.9" r="5.0" fill="#9c4221" stroke-width="0.5"><title>gleam/2025/day02/manifest.toml</title></circle>
+<circle class="fileln" cx="665.8" cy="474.3" r="10.8" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day02/src/day02.gleam</title></circle>
+<circle class="fileln" cx="684.2" cy="474.3" r="6.0" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day02/src/id.gleam</title></circle>
+<circle class="fileln" cx="679.8" cy="488.0" r="7.1" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day02/src/id_range.gleam</title></circle>
+<circle class="fileln" cx="701.3" cy="494.8" r="10.0" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day02/test/day02_test.gleam</title></circle>
+<circle class="fileln" cx="650.1" cy="551.6" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/2025/day03/.gitignore</title></circle>
+<circle class="fileln" cx="658.7" cy="551.6" r="5.4" fill="#9c4221" stroke-width="0.5"><title>gleam/2025/day03/gleam.toml</title></circle>
+<circle class="fileln" cx="650.9" cy="559.8" r="5.0" fill="#9c4221" stroke-width="0.5"><title>gleam/2025/day03/manifest.toml</title></circle>
+<circle class="fileln" cx="636.7" cy="531.2" r="6.1" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day03/src/battery_joltage.gleam</title></circle>
+<circle class="fileln" cx="653.2" cy="531.2" r="9.0" fill="#b0b7c3" stroke-width="1"><title>gleam/2025/day03/src/day03.gleam</title></circle>
+<circle class="fileln" cx="667.0" cy="543.4" r="5.0" fill="#b0b7c3" stroke-width="0.5"><title>gleam/2025/day03/test/day03_test.gleam</title></circle>
+<circle class="fileln" cx="697.2" cy="387.4" r="7.7" fill="#6a9fb5" stroke-width="1"><title>gleam/README.md</title></circle>
+<circle class="fileln" cx="705.0" cy="378.7" r="3.0" fill="#b0b7c3" stroke-width="0.5"><title>gleam/justfile</title></circle>
+<circle class="fileln" cx="659.5" cy="342.9" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/lib/solutionbase/.gitignore</title></circle>
+<circle class="fileln" cx="666.3" cy="342.9" r="3.6" fill="#9c4221" stroke-width="0.5"><title>gleam/lib/solutionbase/gleam.toml</title></circle>
+<circle class="fileln" cx="661.5" cy="350.2" r="4.4" fill="#9c4221" stroke-width="0.5"><title>gleam/lib/solutionbase/manifest.toml</title></circle>
+<circle class="fileln" cx="661.2" cy="333.5" r="5.7" fill="#b0b7c3" stroke-width="0.5"><title>gleam/lib/solutionbase/src/solutionbase.gleam</title></circle>
+<circle class="fileln" cx="698.8" cy="348.2" r="2.6" fill="#f14e32" stroke-width="0.5"><title>gleam/lib/testbase/.gitignore</title></circle>
+<circle class="fileln" cx="707.3" cy="348.2" r="5.2" fill="#9c4221" stroke-width="0.5"><title>gleam/lib/testbase/gleam.toml</title></circle>
+<circle class="fileln" cx="700.0" cy="355.7" r="4.4" fill="#9c4221" stroke-width="0.5"><title>gleam/lib/testbase/manifest.toml</title></circle>
+<circle class="fileln" cx="697.4" cy="333.3" r="10.2" fill="#b0b7c3" stroke-width="1"><title>gleam/lib/testbase/src/testbase.gleam</title></circle>
+<circle class="fileln" cx="728.7" cy="341.0" r="5.1" fill="#89e051" stroke-width="0.5"><title>gleam/test-all.sh</title></circle>
+<circle class="fileln" cx="514.5" cy="620.4" r="5.1" fill="#cbcb41" stroke-width="0.5"><title>roc/.devcontainer/devcontainer-lock.json</title></circle>
+<circle class="fileln" cx="527.6" cy="620.4" r="6.9" fill="#cbcb41" stroke-width="1"><title>roc/.devcontainer/devcontainer.json</title></circle>
+<circle class="fileln" cx="519.4" cy="630.0" r="4.7" fill="#89e051" stroke-width="0.5"><title>roc/.devcontainer/postCreate.sh</title></circle>
+<circle class="fileln" cx="539.0" cy="622.2" r="2.3" fill="#b0b7c3" stroke-width="0.5"><title>roc/.editorconfig</title></circle>
+<circle class="fileln" cx="537.8" cy="626.3" r="1.6" fill="#f14e32" stroke-width="0.5"><title>roc/.gitignore</title></circle>
+<circle class="fileln" cx="542.7" cy="593.9" r="10.0" fill="#b0b7c3" stroke-width="1"><title>roc/2024/01/main.roc</title></circle>
+<circle class="fileln" cx="568.5" cy="593.9" r="11.8" fill="#b0b7c3" stroke-width="1"><title>roc/2024/02/main.roc</title></circle>
+<circle class="fileln" cx="553.7" cy="612.7" r="8.4" fill="#b0b7c3" stroke-width="1"><title>roc/2024/03/main.roc</title></circle>
+<circle class="fileln" cx="537.6" cy="631.8" r="3.4" fill="#6a9fb5" stroke-width="0.5"><title>roc/README.md</title></circle>
+<circle class="fileln" cx="532.5" cy="636.6" r="3.0" fill="#b0b7c3" stroke-width="0.5"><title>roc/justfile</title></circle>
+<circle class="fileln" cx="522.3" cy="651.2" r="13.3" fill="#3572a5" stroke-width="1"><title>roc/test_all.py</title></circle>
+<circle class="fileln" cx="472.4" cy="135.3" r="3.6" fill="#cbcb41" stroke-width="0.5"><title>rust/.devcontainer/devcontainer-lock.json</title></circle>
+<circle class="fileln" cx="483.5" cy="135.3" r="6.6" fill="#cbcb41" stroke-width="1"><title>rust/.devcontainer/devcontainer.json</title></circle>
+<circle class="fileln" cx="493.4" cy="135.3" r="1.6" fill="#f14e32" stroke-width="0.5"><title>rust/.gitignore</title></circle>
+<circle class="fileln" cx="517.1" cy="183.4" r="5.8" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/01/Cargo.lock</title></circle>
+<circle class="fileln" cx="527.4" cy="183.4" r="3.6" fill="#9c4221" stroke-width="0.5"><title>rust/2022/01/Cargo.toml</title></circle>
+<circle class="fileln" cx="526.1" cy="198.9" r="9.8" fill="#dea584" stroke-width="1"><title>rust/2022/01/src/main.rs</title></circle>
+<circle class="fileln" cx="561.1" cy="177.0" r="3.2" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/02/Cargo.lock</title></circle>
+<circle class="fileln" cx="568.3" cy="177.0" r="3.4" fill="#9c4221" stroke-width="0.5"><title>rust/2022/02/Cargo.toml</title></circle>
+<circle class="fileln" cx="564.1" cy="197.0" r="14.1" fill="#dea584" stroke-width="1"><title>rust/2022/02/src/main.rs</title></circle>
+<circle class="fileln" cx="535.7" cy="216.7" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/03/Cargo.lock</title></circle>
+<circle class="fileln" cx="544.8" cy="216.7" r="3.6" fill="#9c4221" stroke-width="0.5"><title>rust/2022/03/Cargo.toml</title></circle>
+<circle class="fileln" cx="542.8" cy="235.4" r="12.6" fill="#dea584" stroke-width="1"><title>rust/2022/03/src/main.rs</title></circle>
+<circle class="fileln" cx="536.5" cy="148.7" r="4.7" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/04/Cargo.lock</title></circle>
+<circle class="fileln" cx="545.6" cy="148.7" r="3.6" fill="#9c4221" stroke-width="0.5"><title>rust/2022/04/Cargo.toml</title></circle>
+<circle class="fileln" cx="543.2" cy="164.5" r="10.1" fill="#dea584" stroke-width="1"><title>rust/2022/04/src/main.rs</title></circle>
+<circle class="fileln" cx="577.4" cy="132.8" r="5.8" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/05/Cargo.lock</title></circle>
+<circle class="fileln" cx="587.6" cy="132.8" r="3.6" fill="#9c4221" stroke-width="0.5"><title>rust/2022/05/Cargo.toml</title></circle>
+<circle class="fileln" cx="587.9" cy="154.7" r="15.1" fill="#dea584" stroke-width="1"><title>rust/2022/05/src/main.rs</title></circle>
+<circle class="fileln" cx="500.9" cy="153.9" r="5.8" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/06/Cargo.lock</title></circle>
+<circle class="fileln" cx="511.1" cy="153.9" r="3.6" fill="#9c4221" stroke-width="0.5"><title>rust/2022/06/Cargo.toml</title></circle>
+<circle class="fileln" cx="509.3" cy="166.7" r="7.6" fill="#dea584" stroke-width="1"><title>rust/2022/06/src/main.rs</title></circle>
+<circle class="fileln" cx="585.6" cy="215.5" r="3.2" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/07/Cargo.lock</title></circle>
+<circle class="fileln" cx="592.8" cy="215.5" r="3.4" fill="#9c4221" stroke-width="0.5"><title>rust/2022/07/Cargo.toml</title></circle>
+<circle class="fileln" cx="588.5" cy="239.5" r="17.4" fill="#dea584" stroke-width="1"><title>rust/2022/07/src/main.rs</title></circle>
+<circle class="fileln" cx="603.8" cy="175.5" r="3.2" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/08/Cargo.lock</title></circle>
+<circle class="fileln" cx="611.1" cy="175.5" r="3.4" fill="#9c4221" stroke-width="0.5"><title>rust/2022/08/Cargo.toml</title></circle>
+<circle class="fileln" cx="606.9" cy="193.9" r="12.8" fill="#dea584" stroke-width="1"><title>rust/2022/08/src/main.rs</title></circle>
+<circle class="fileln" cx="495.0" cy="210.8" r="3.2" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/09/Cargo.lock</title></circle>
+<circle class="fileln" cx="502.3" cy="210.8" r="3.4" fill="#9c4221" stroke-width="0.5"><title>rust/2022/09/Cargo.toml</title></circle>
+<circle class="fileln" cx="498.1" cy="229.1" r="12.7" fill="#dea584" stroke-width="1"><title>rust/2022/09/src/main.rs</title></circle>
+<circle class="fileln" cx="627.9" cy="208.2" r="3.2" fill="#b0b7c3" stroke-width="0.5"><title>rust/2022/10/Cargo.lock</title></circle>
+<circle class="fileln" cx="635.1" cy="208.2" r="3.4" fill="#9c4221" stroke-width="0.5"><title>rust/2022/10/Cargo.toml</title></circle>
+<circle class="fileln" cx="631.0" cy="224.8" r="11.2" fill="#dea584" stroke-width="1"><title>rust/2022/10/src/main.rs</title></circle>
+<circle class="fileln" cx="492.9" cy="131.8" r="1.6" fill="#6a9fb5" stroke-width="0.5"><title>rust/README.md</title></circle>
+<circle class="fileln" cx="492.1" cy="127.3" r="2.6" fill="#b0b7c3" stroke-width="0.5"><title>rust/justfile</title></circle>
+<text class="txt" x="270.2" y="206.5" text-anchor="middle" font-size="15.0" font-weight="600">fsharp</text>
+<text class="txt" x="712.2" y="282.0" text-anchor="middle" font-size="15.0" font-weight="600">gleam</text>
+<text class="txt" x="543.2" y="561.4" text-anchor="middle" font-size="15.0" font-weight="600">roc</text>
+<text class="txt" x="554.5" y="84.7" text-anchor="middle" font-size="15.0" font-weight="600">rust</text>
+<text class="title" x="14" y="26" font-size="16" font-weight="700">solutions</text>
+<text class="mark" x="888" y="22" text-anchor="end" font-size="12" opacity="0.85">🗺 repocarto</text>
+<circle cx="19" cy="923" r="5" fill="#b0b7c3"/>
+<text class="txt" x="29" y="927" font-size="12">Other</text>
+<circle cx="81" cy="923" r="5" fill="#b845fc"/>
+<text class="txt" x="91" y="927" font-size="12">F#</text>
+<circle cx="121.4" cy="923" r="5" fill="#dea584"/>
+<text class="txt" x="131.4" y="927" font-size="12">Rust</text>
+<circle cx="176.2" cy="923" r="5" fill="#f14e32"/>
+<text class="txt" x="186.2" y="927" font-size="12">Git</text>
+<circle cx="223.79999999999998" cy="923" r="5" fill="#9c4221"/>
+<text class="txt" x="233.79999999999998" y="927" font-size="12">TOML</text>
+<circle cx="278.59999999999997" cy="923" r="5" fill="#cbcb41"/>
+<text class="txt" x="288.59999999999997" y="927" font-size="12">JSON</text>
+<text class="mark" x="888" y="927" text-anchor="end" font-size="11" opacity="0.8">github.com/aurelio-nakamura/repocarto</text>
+</svg>
