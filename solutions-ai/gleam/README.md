@@ -1,7 +1,7 @@
 # Advent of Code - AI solutions in Gleam
 
 One Gleam project for all years. Each day has an entry point `src/yearYYYY/dayNN.gleam` and its logic
-in `src/yearYYYY/dayNN/`.
+in `src/yearYYYY/dayNN/`. `src/cli.gleam` holds the command line handling they share.
 
 Open this folder in its devcontainer, which brings Gleam, Erlang and `just`. Then:
 
