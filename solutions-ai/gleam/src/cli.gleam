@@ -12,10 +12,10 @@ fn read(path: String) -> Result(String, String) {
 
 fn solve_file(
   arguments: List(String),
-  solve: fn(String) -> Result(String, String),
+  solve: fn(String) -> String,
 ) -> Result(String, String) {
   case arguments {
-    [path] -> read(path) |> result.try(solve)
+    [path] -> read(path) |> result.map(solve)
     _ -> Error("Expected the path to the puzzle input as only argument")
   }
 }
@@ -24,8 +24,8 @@ fn solve_file(
 fn exit(code: Int) -> Nil
 
 /// Solves the puzzle input at the path given as argument and prints the
-/// answers. Ends the program with exit code 1 if that fails.
-pub fn run(solve: fn(String) -> Result(String, String)) -> Nil {
+/// answers. Ends the program with exit code 1 if the input can't be read.
+pub fn run(solve: fn(String) -> String) -> Nil {
   case solve_file(argv.load().arguments, solve) {
     Ok(answers) -> io.println(answers)
     Error(message) -> {

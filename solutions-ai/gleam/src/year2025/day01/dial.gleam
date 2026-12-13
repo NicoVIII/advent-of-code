@@ -1,7 +1,5 @@
-import gleam/bool
 import gleam/int
 import gleam/list
-import gleam/result
 import gleam/string
 
 const size = 100
@@ -18,31 +16,27 @@ pub opaque type Rotation {
   Rotation(direction: Direction, distance: Int)
 }
 
-pub type ParseError {
-  InvalidRotation(line: String)
-}
-
 /// How often the dial points at 0.
 pub type ZeroCount {
   ZeroCount(after_rotations: Int, on_any_click: Int)
 }
 
-fn parse_rotation(line: String) -> Result(Rotation, ParseError) {
-  let parsed = case line {
-    "L" <> distance -> int.parse(distance) |> result.map(Rotation(Left, _))
-    "R" <> distance -> int.parse(distance) |> result.map(Rotation(Right, _))
-    _ -> Error(Nil)
+fn parse_rotation(line: String) -> Rotation {
+  let #(direction, digits) = case line {
+    "L" <> digits -> #(Left, digits)
+    "R" <> digits -> #(Right, digits)
+    _ -> panic as { "Invalid rotation: " <> line }
   }
-  use rotation <- result.try(result.replace_error(parsed, InvalidRotation(line)))
-  use <- bool.guard(rotation.distance < 0, Error(InvalidRotation(line)))
-  Ok(rotation)
+  let assert Ok(distance) = int.parse(digits)
+  assert distance >= 0
+  Rotation(direction, distance)
 }
 
-pub fn parse(document: String) -> Result(List(Rotation), ParseError) {
+pub fn parse(document: String) -> List(Rotation) {
   document
   |> string.trim_end
   |> string.split("\n")
-  |> list.try_map(parse_rotation)
+  |> list.map(parse_rotation)
 }
 
 /// Swaps left and right, so that a turn to the left can be treated as one to
