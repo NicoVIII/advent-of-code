@@ -8,13 +8,13 @@ A day counts as soon as there is code for it, even if only one part is solved. L
 
 ### Days with a solution
 
-| | 2022 | 2023 | 2024 | 2025 |
-|---|---:|---:|---:|---:|
-| F# | 2 | 8 |  | 2 |
-| Gleam |  |  | 4 | 3 |
-| Roc |  |  | 3 |  |
-| Rust | 10 |  |  |  |
-| **Any language** | 10 | 8 | 4 | 3 |
+| | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---:|---:|---:|---:|---:|
+| F# | 2 | 8 |  | 2 |  |
+| Gleam |  |  | 4 | 3 | 2 |
+| Roc |  |  | 3 |  |  |
+| Rust | 10 |  |  |  |  |
+| **Any language** | 10 | 8 | 4 | 3 | 2 |
 
 ### Lines of code
 
@@ -27,6 +27,7 @@ treemap-beta
 "Gleam"
     "2024": 489
     "2025": 522
+    "2026": 182
 "Roc"
     "2024": 201
 "Rust"
@@ -36,12 +37,12 @@ treemap-beta
 <details>
 <summary>As a table</summary>
 
-| | 2022 | 2023 | 2024 | 2025 |
-|---|---:|---:|---:|---:|
-| F# | 177 | 1178 |  | 158 |
-| Gleam |  |  | 489 | 522 |
-| Roc |  |  | 201 |  |
-| Rust | 1077 |  |  |  |
+| | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---:|---:|---:|---:|---:|
+| F# | 177 | 1178 |  | 158 |  |
+| Gleam |  |  | 489 | 522 | 182 |
+| Roc |  |  | 201 |  |  |
+| Rust | 1077 |  |  |  |  |
 
 </details>
 
@@ -49,28 +50,30 @@ treemap-beta
 
 ### Days with a solution
 
-| | 2025 |
-|---|---:|
-| Gleam | 1 |
-| Go | 1 |
-| **Any language** | 1 |
+| | 2025 | 2026 |
+|---|---:|---:|
+| Gleam | 1 | 2 |
+| Go | 1 | 2 |
+| **Any language** | 1 | 2 |
 
 ### Lines of code
 
 ```mermaid
 treemap-beta
 "Gleam"
-    "2025": 191
+    "2025": 151
+    "2026": 293
 "Go"
-    "2025": 197
+    "2025": 173
+    "2026": 353
 ```
 
 <details>
 <summary>As a table</summary>
 
-| | 2025 |
-|---|---:|
-| Gleam | 191 |
-| Go | 197 |
+| | 2025 | 2026 |
+|---|---:|---:|
+| Gleam | 151 | 293 |
+| Go | 173 | 353 |
 
 </details>
