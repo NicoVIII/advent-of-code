@@ -11,6 +11,11 @@ updates:
     - "/solutions/*"
    schedule:
      interval: weekly
+   cooldown:
+     default-days: 7
+   groups:
+     minor-and-patch:
+       update-types: ["minor", "patch"]
  - package-ecosystem: "devcontainers"
    # List every project, don't use a glob: Dependabot can't tell whether globs
    # in two entries overlap and then rejects this whole file.
@@ -24,7 +29,29 @@ updates:
    groups:
      minor-and-patch:
        update-types: ["minor", "patch"]
+ - package-ecosystem: "gomod"
+   directory: "/solutions-ai/go"
+   schedule:
+     interval: weekly
+   cooldown:
+     default-days: 7
+   groups:
+     minor-and-patch:
+       update-types: ["minor", "patch"]
  - package-ecosystem: "github-actions"
    directory: "/"
    schedule:
      interval: weekly
+   cooldown:
+     default-days: 7
+   groups:
+     minor-and-patch:
+       update-types: ["minor", "patch"]
+ # A pull request here is not merged: it signals that an audit against the
+ # newer standards is due, and the audit moves the pin.
+ - package-ecosystem: "gitsubmodule"
+   directory: "/"
+   schedule:
+     interval: weekly
+   cooldown:
+     default-days: 7
