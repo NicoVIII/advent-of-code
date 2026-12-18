@@ -17,5 +17,5 @@ test:
     go test -count=1 ./...
 
 # Solve a day, e.g. `just run 2026 01`
-run year day input=("../../puzzle-data/" + year + "/puzzles/" + day + "/puzzle-input.txt"):
+run year day input=("../../puzzle-data/" + year + "/" + day + "/puzzle-input.txt"):
     go run ./year{{ year }}/day{{ day }} {{ input }}

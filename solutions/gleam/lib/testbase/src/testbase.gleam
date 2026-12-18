@@ -22,7 +22,7 @@ pub fn run_for_testset(
   let basepath =
     "../../../../puzzle-data/"
     <> solution.year
-    <> "/puzzles/"
+    <> "/"
     <> solution.day
     <> "/"
   io.println("Testing with inputs from: " <> basepath)

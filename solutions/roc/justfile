@@ -1,5 +1,5 @@
 [arg('year', pattern='\d{4}', help='The year to run the solution for.'), arg('day', pattern='\d{2}', help='The day to run the solution for.')]
-run year day input=("../../puzzle-data/" + year + "/puzzles/" + day + "/puzzle-input.txt"):
+run year day input=("../../puzzle-data/" + year + "/" + day + "/puzzle-input.txt"):
     roc {{ year }}/{{ day }}/main.roc -- {{ input }}
 
 test-all:

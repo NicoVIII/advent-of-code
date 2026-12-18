@@ -21,7 +21,7 @@ new year day:
 [arg('year', pattern='\d{4}')]
 [arg('day', pattern='\d{2}')]
 run year day input="puzzle":
-    cd {{ year }}/day{{ day }} && gleam run -- "../../../../puzzle-data/{{ year }}/puzzles/{{ day }}/{{ input }}-input.txt"
+    cd {{ year }}/day{{ day }} && gleam run -- "../../../../puzzle-data/{{ year }}/{{ day }}/{{ input }}-input.txt"
 
 [arg('year', pattern='\d{4}')]
 [arg('day', pattern='\d{2}')]

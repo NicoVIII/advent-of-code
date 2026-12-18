@@ -14,7 +14,7 @@ func dayDir(year, day string) string {
 	if !ok {
 		panic("puzzledata: cannot locate its own source file")
 	}
-	return filepath.Join(filepath.Dir(file), "..", "..", "..", "..", "puzzle-data", year, "puzzles", day)
+	return filepath.Join(filepath.Dir(file), "..", "..", "..", "..", "puzzle-data", year, day)
 }
 
 // Read returns the content of a file of a day's puzzle data, e.g. "example-input.txt", and fails

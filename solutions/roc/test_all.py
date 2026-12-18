@@ -73,7 +73,7 @@ def run_tests_for_day(year: str, day: str) -> bool:
     folder: Final = os.path.join(year, day)
     successful_runs = 0
 
-    puzzle_dir: Final = os.path.join(DATA_DIR, year, 'puzzles', day)
+    puzzle_dir: Final = os.path.join(DATA_DIR, year, day)
     input_paths: Final = [
         os.path.join(puzzle_dir, f)
         for f in sorted(os.listdir(puzzle_dir))

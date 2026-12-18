@@ -15,5 +15,5 @@ test:
     gleam test
 
 # Solve a day, e.g. `just run 2026 01`
-run year day input=("../../puzzle-data/" + year + "/puzzles/" + day + "/puzzle-input.txt"):
+run year day input=("../../puzzle-data/" + year + "/" + day + "/puzzle-input.txt"):
     gleam run --module year{{ year }}/day{{ day }} -- {{ input }}

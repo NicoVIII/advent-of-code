@@ -17,7 +17,7 @@ module String =
 [<RequireQualifiedAccess>]
 module Tests =
     let build<'Input> (config: Config<'Input>) =
-        sprintf "../../puzzle-data/%02i/puzzles/%02i" config.year config.day
+        sprintf "../../puzzle-data/%02i/%02i" config.year config.day
         |> Directory.EnumerateFiles
         |> Seq.filter (Path.GetFileName >> String.endsWith "-input.txt")
         |> Seq.collect (fun filePath ->

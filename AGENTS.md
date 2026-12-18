@@ -48,7 +48,7 @@ handwritten solutions, so any influence between the two spoils the result.
   `NicoVIII/actions/read-versions` instead of stating them.
 - **Never commit puzzle texts, inputs, examples or answers to this repository**, also not inside
   tests or comments. It is public, and Advent of Code forbids republishing them. They belong in the
-  private repository cloned at `puzzle-data/`, which the `puzzles` folders link to. Commit new data
+  private repository cloned at `puzzle-data/`, which the solutions read from. Commit new data
   there.
 
 ## Standards
