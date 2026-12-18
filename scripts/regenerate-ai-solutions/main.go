@@ -4,10 +4,11 @@
 // Usage: regenerate-ai-solutions [language/year/day ...]
 //
 // It works on the repository the working directory is in. Without arguments it regenerates every
-// puzzle in puzzles, in order; with arguments only those, e.g. `gleam/2026/01`. For each puzzle it
-// deletes that day's AI solution and commits the deletion, then asks a new session at the
-// repository root to solve it. Each session's transcript is kept in regenerate-logs. It stops at
-// the first session that fails or doesn't land a solution.
+// puzzle in puzzles, in order; with arguments only those, e.g. `gleam/2026/01`. It first deletes
+// the AI solution of every selected puzzle, a commit each, so that no old solution is left for a
+// session to take after. Then it asks a new session at the repository root to solve each puzzle.
+// Each session's transcript is kept in regenerate-logs. It stops at the first session that fails
+// or doesn't land a solution; running it again with the puzzles left picks up from there.
 package main
 
 import (
@@ -123,17 +124,21 @@ func ensureLanded(root string, puzzle puzzle, branch string) error {
 	return nil
 }
 
-func regenerate(root string, puzzle puzzle) error {
-	branch, err := currentBranch(root)
-	if err != nil {
-		return err
+func deleteSolutions(root string, selected []puzzle) error {
+	for _, puzzle := range selected {
+		if err := ensureClean(root, puzzle); err != nil {
+			return err
+		}
 	}
-	if err := ensureClean(root, puzzle); err != nil {
-		return err
+	for _, puzzle := range selected {
+		if err := deleteSolution(root, puzzle); err != nil {
+			return err
+		}
 	}
-	if err := deleteSolution(root, puzzle); err != nil {
-		return err
-	}
+	return nil
+}
+
+func solve(root string, puzzle puzzle, branch string) error {
 	fmt.Println("Solving " + puzzle.label())
 	if err := runSession(root, puzzle); err != nil {
 		return err
@@ -165,8 +170,15 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	branch, err := currentBranch(root)
+	if err != nil {
+		return err
+	}
+	if err := deleteSolutions(root, selected); err != nil {
+		return err
+	}
 	for _, puzzle := range selected {
-		if err := regenerate(root, puzzle); err != nil {
+		if err := solve(root, puzzle, branch); err != nil {
 			return err
 		}
 	}

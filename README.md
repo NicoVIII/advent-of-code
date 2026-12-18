@@ -12,7 +12,7 @@ To work on the repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Everything in `solutions` is written by me, by hand. Solutions written by an AI agent are kept apart in [`solutions-ai`](solutions-ai/README.md), which has the same structure: `solutions-ai/gleam` holds the agent's Gleam solutions. They are an experiment to see how an agent solves the puzzles with my [coding standards](docs/standards) and without access to my solutions.
 
-To regenerate AI solutions, e.g. after the standards changed, list the puzzles in `scripts/regenerate-ai-solutions/puzzle.go` and run `just regenerate`. Each puzzle gets its own fresh Claude Code session; `just regenerate gleam/2026/01` regenerates just one. It needs `claude` on the `PATH`, which the devcontainer doesn't bring.
+To regenerate AI solutions, e.g. after the standards changed, list the puzzles in `scripts/regenerate-ai-solutions/puzzle.go` and run `just regenerate`. It deletes the solutions of all those puzzles first, so no session sees an old one, then gives each puzzle its own fresh Claude Code session; `just regenerate gleam/2026/01` regenerates just one. If it stops at a failed session, rerun it with the puzzles left. It needs `claude` on the `PATH`, which the devcontainer doesn't bring.
 
 ## Puzzle data
 

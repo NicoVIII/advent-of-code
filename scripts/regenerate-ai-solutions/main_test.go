@@ -101,8 +101,8 @@ func TestReplacesEachSolutionWithANewOne(t *testing.T) {
 	subjects := strings.Split(strings.TrimSpace(repository.Git("log", "--format=%s", "-4")), "\n")
 	expectedSubjects := []string{
 		"Solve 2026 day 01 in Go",
-		"Remove the AI solution of 2026 day 01 in Go to regenerate it",
 		"Solve 2026 day 01 in Gleam",
+		"Remove the AI solution of 2026 day 01 in Go to regenerate it",
 		"Remove the AI solution of 2026 day 01 in Gleam to regenerate it",
 	}
 	if !slices.Equal(subjects, expectedSubjects) {
@@ -134,6 +134,8 @@ func TestLeavesOtherDaysAndHandwrittenSolutionsAlone(t *testing.T) {
 	}
 }
 
+// The Go solution is gone although its session never ran: every deletion comes before the first
+// session, so no session finds an old solution to take after.
 func TestStopsWhenASessionLandsNoSolution(t *testing.T) {
 	// Arrange
 	repository := testrepo.New(t)
@@ -144,23 +146,26 @@ func TestStopsWhenASessionLandsNoSolution(t *testing.T) {
 	if result.ExitCode == 0 || !strings.Contains(result.Stderr, "landed no solution") {
 		t.Errorf("expected it to stop because no solution landed, got %d: %s", result.ExitCode, result.Stderr)
 	}
-	if content := repository.Read("solutions-ai/go/year2026/day01/main.go"); content != "old\n" {
-		t.Errorf("expected the Go solution untouched, got %q", content)
+	if _, err := os.Stat(filepath.Join(repository.Root, "solutions-ai/go/year2026/day01/main.go")); !os.IsNotExist(err) {
+		t.Errorf("expected the Go solution deleted before the first session, got %v", err)
 	}
 }
 
 func TestRefusesToDeleteUncommittedWork(t *testing.T) {
 	// Arrange
 	repository := testrepo.New(t)
-	commit(repository, "solutions-ai/gleam/src/year2026/day01.gleam")
-	repository.Write("solutions-ai/gleam/src/year2026/day01.gleam", "edited\n")
+	commit(repository, "solutions-ai/gleam/src/year2026/day01.gleam", "solutions-ai/go/year2026/day01/main.go")
+	repository.Write("solutions-ai/go/year2026/day01/main.go", "edited\n")
 	// Act
-	result := regenerateWith(repository, "solve", "gleam/2026/01")
+	result := regenerateWith(repository, "solve", "gleam/2026/01", "go/2026/01")
 	// Assert
 	if result.ExitCode == 0 || !strings.Contains(result.Stderr, "uncommitted changes") {
 		t.Errorf("expected it to refuse because of uncommitted changes, got %d: %s", result.ExitCode, result.Stderr)
 	}
-	if content := repository.Read("solutions-ai/gleam/src/year2026/day01.gleam"); content != "edited\n" {
+	if content := repository.Read("solutions-ai/go/year2026/day01/main.go"); content != "edited\n" {
 		t.Errorf("expected the edit kept, got %q", content)
+	}
+	if content := repository.Read("solutions-ai/gleam/src/year2026/day01.gleam"); content != "old\n" {
+		t.Errorf("expected no solution deleted while another has uncommitted changes, got %q", content)
 	}
 }
