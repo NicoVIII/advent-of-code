@@ -8,6 +8,8 @@ There is one project per language that holds all years, in `solutions/<language>
 
 Everything in `solutions` is written by me, by hand. Solutions written by an AI agent are kept apart in [`solutions-ai`](solutions-ai/README.md), which has the same structure: `solutions-ai/gleam` holds the agent's Gleam solutions. They are an experiment to see how an agent solves the puzzles with my [coding standards](docs/standards) and without access to my solutions.
 
+To regenerate AI solutions, e.g. after the standards changed, list the puzzles in `scripts/regenerate_ai_solutions.py` and run it. Each puzzle gets its own fresh Claude Code session; `scripts/regenerate_ai_solutions.py gleam/2026/01` regenerates just one.
+
 ## Puzzle data
 
 Puzzle texts, inputs and expected outputs are not part of this repository, because Advent of Code [asks not to republish them](https://adventofcode.com/about). They are in a private repository, and the `puzzles` folders are symlinks into a clone of it:
