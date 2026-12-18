@@ -6,6 +6,8 @@ There is one project per language that holds all years, in `solutions/<language>
 
 The scripts in `scripts`, which regenerate AI solutions and update the statistics, are written in Go and run with `just`. Open the repository root in its devcontainer, which brings both, or install the versions `.devcontainer/devcontainer.json` names.
 
+To work on the repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Handwritten and AI solutions
 
 Everything in `solutions` is written by me, by hand. Solutions written by an AI agent are kept apart in [`solutions-ai`](solutions-ai/README.md), which has the same structure: `solutions-ai/gleam` holds the agent's Gleam solutions. They are an experiment to see how an agent solves the puzzles with my [coding standards](docs/standards) and without access to my solutions.
