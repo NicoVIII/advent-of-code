@@ -8,7 +8,9 @@ handwritten solutions, so any influence between the two spoils the result.
 - **Never read or change anything under a `solutions/` directory**, whichever way: file tools,
   shell commands, searches across the repository, git history, other branches or GitHub. The deny
   rules in `.claude/settings.json` don't catch every route. Exclude the directories from
-  repository-wide searches, e.g. `git grep <pattern> -- ':!solutions' ':!*/solutions/*'`.
+  repository-wide searches, e.g. `git grep <pattern> -- ':!solutions' ':!*/solutions/*'` or
+  `find . -name solutions -prune -o <test> -print`. Filtering the output afterwards, as with
+  `| grep -v solutions/`, still reads the directories.
 - **Work only in a session started at the repository root.** Started in a subdirectory, Claude Code
   doesn't load the deny rules. If yours was, stop and tell the maintainer.
 - **Depend on nothing in there either.** Helper libraries, scripts and configuration for agent
@@ -33,6 +35,10 @@ handwritten solutions, so any influence between the two spoils the result.
 - **Don't add a repository-wide `just check` or pre-commit hook.** Each project's `just check`, run in
   its devcontainer and in its CI, is its gate, an exception to the standard's one gate. Read
   [the decision](docs/decisions/0001-no-repository-wide-gate.md) before changing that.
+- **Run a project's `just check` in its devcontainer, even where the toolchain is installed on the
+  host**: `devcontainer up --workspace-folder solutions-ai/<language>`, then
+  `devcontainer exec --workspace-folder solutions-ai/<language> just check`. A pass on the host
+  doesn't show that the pinned versions pass.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
   handwritten solutions. Name workflows `ai-<language>.yml`, and the one that checks the
   devcontainer `ai-<language>-devcontainer.yml`. The first reads its tool versions with
