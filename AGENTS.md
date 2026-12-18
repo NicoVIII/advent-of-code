@@ -18,6 +18,9 @@ handwritten solutions, so any influence between the two spoils the result.
   added them. Their messages describe the approach too, so limit `git log` and `git show` to your own
   language's project, e.g. `git log -- solutions-ai/<language>`. Other days and project setup are
   fine to read.
+- **Solve a day without its earlier versions in your own project.** A solution deleted to be
+  regenerated stays unread, in git history too: don't open the code or diffs of commits that touched
+  that day, only their subjects.
 - **Assume valid puzzle input and crash where it isn't.** This narrows the "errors are values"
   standard: input that breaks the puzzle's rules is a bug, not an expected failure. Don't thread error
   types through for it and write no tests for it. Never skip or default such input, since that hides
@@ -25,6 +28,8 @@ handwritten solutions, so any influence between the two spoils the result.
   a value.
 - **Don't run `scripts/update_statistics.py` on this checkout.** It reads `solutions/`. The workflow
   runs it. Try changes to it on a throwaway repository, as its tests do.
+- **Don't run `scripts/regenerate_ai_solutions.py`.** It deletes AI solutions and starts sessions;
+  only the maintainer runs it.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
   handwritten solutions. Name workflows `ai-<language>.yml`.
 - **Never commit puzzle texts, inputs, examples or answers to this repository**, also not inside
