@@ -5,7 +5,7 @@
 //
 // It works on the repository the working directory is in. Without arguments it regenerates every
 // puzzle in puzzles, in order; with arguments only those, e.g. `gleam/2026/01`. It first deletes
-// the AI solution of every selected puzzle, a commit each, so that no old solution is left for a
+// the AI solutions of all selected puzzles in one commit, so that no old solution is left for a
 // session to take after. Then it asks a new session at the repository root to solve each puzzle.
 // Each session's transcript is kept in regenerate-logs. It stops at the first session that fails
 // or doesn't land a solution; running it again with the puzzles left picks up from there.
@@ -41,23 +41,28 @@ func ensureClean(root string, puzzle puzzle) error {
 	return nil
 }
 
-func deleteSolution(root string, puzzle puzzle) error {
+// deleteSolution stages the deletion of the puzzle's AI solution and returns the deleted files.
+func deleteSolution(root string, puzzle puzzle) ([]string, error) {
 	paths := puzzle.solutionPaths()
 	if _, err := git.Run(root, append([]string{"rm", "-r", "--quiet", "--ignore-unmatch", "--"}, paths...)...); err != nil {
-		return err
+		return nil, err
 	}
-	// Committing the deleted files by name leaves other staged work alone.
 	output, err := git.Run(root, append([]string{"diff", "--cached", "--name-only", "--"}, paths...)...)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	deleted := strings.FieldsFunc(output, func(r rune) bool { return r == '\n' })
-	if len(deleted) == 0 {
-		return nil
+	return strings.FieldsFunc(output, func(r rune) bool { return r == '\n' }), nil
+}
+
+func deletionMessage(deleted []puzzle) string {
+	if len(deleted) == 1 {
+		return "Remove the AI solution of " + deleted[0].label() + " to regenerate it"
 	}
-	message := "Remove the AI solution of " + puzzle.label() + " to regenerate it"
-	_, err = git.Run(root, append([]string{"commit", "--quiet", "-m", message, "--"}, deleted...)...)
-	return err
+	lines := make([]string, len(deleted))
+	for index, puzzle := range deleted {
+		lines[index] = "- " + puzzle.label()
+	}
+	return fmt.Sprintf("Remove the AI solutions of %d puzzles to regenerate them\n\n%s", len(deleted), strings.Join(lines, "\n"))
 }
 
 func lastLine(path string) (string, error) {
@@ -130,12 +135,24 @@ func deleteSolutions(root string, selected []puzzle) error {
 			return err
 		}
 	}
+	var files []string
+	var deleted []puzzle
 	for _, puzzle := range selected {
-		if err := deleteSolution(root, puzzle); err != nil {
+		puzzleFiles, err := deleteSolution(root, puzzle)
+		if err != nil {
 			return err
 		}
+		if len(puzzleFiles) > 0 {
+			files = append(files, puzzleFiles...)
+			deleted = append(deleted, puzzle)
+		}
 	}
-	return nil
+	if len(deleted) == 0 {
+		return nil
+	}
+	// Committing the deleted files by name leaves other staged work alone.
+	_, err := git.Run(root, append([]string{"commit", "--quiet", "-m", deletionMessage(deleted), "--"}, files...)...)
+	return err
 }
 
 func solve(root string, puzzle puzzle, branch string) error {

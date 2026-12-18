@@ -40,7 +40,7 @@ func fakeClaude() {
 		must(os.MkdirAll(filepath.Dir(entry), 0o755))
 		must(os.WriteFile(entry, []byte("new\n"), 0o644))
 		must(exec.Command("git", "add", entry).Run())
-		message := fmt.Sprintf("Solve %s day %s in %s", year, day, language)
+		message := fmt.Sprintf("Add the AI solution of %s day %s in %s", year, day, language)
 		must(exec.Command("git", "commit", "--quiet", "-m", message).Run())
 	}
 	fmt.Println(`{"type": "result", "is_error": false}`)
@@ -98,15 +98,19 @@ func TestReplacesEachSolutionWithANewOne(t *testing.T) {
 	if content := repository.Read("solutions-ai/gleam/src/year2026/day01.gleam"); content != "new\n" {
 		t.Errorf("expected the new solution, got %q", content)
 	}
-	subjects := strings.Split(strings.TrimSpace(repository.Git("log", "--format=%s", "-4")), "\n")
+	subjects := strings.Split(strings.TrimSpace(repository.Git("log", "--format=%s", "-3")), "\n")
 	expectedSubjects := []string{
-		"Solve 2026 day 01 in Go",
-		"Solve 2026 day 01 in Gleam",
-		"Remove the AI solution of 2026 day 01 in Go to regenerate it",
-		"Remove the AI solution of 2026 day 01 in Gleam to regenerate it",
+		"Add the AI solution of 2026 day 01 in Go",
+		"Add the AI solution of 2026 day 01 in Gleam",
+		"Remove the AI solutions of 2 puzzles to regenerate them",
 	}
 	if !slices.Equal(subjects, expectedSubjects) {
 		t.Errorf("expected the commits %q, got %q", expectedSubjects, subjects)
+	}
+	body := strings.TrimSpace(repository.Git("log", "--format=%b", "-1", "HEAD~2"))
+	expectedBody := "- 2026 day 01 in Gleam\n- 2026 day 01 in Go"
+	if body != expectedBody {
+		t.Errorf("expected the deletion to list %q, got %q", expectedBody, body)
 	}
 	if _, err := os.Stat(filepath.Join(repository.Root, "regenerate-logs/2026-01-gleam.jsonl")); err != nil {
 		t.Errorf("expected a transcript: %v", err)
@@ -131,6 +135,10 @@ func TestLeavesOtherDaysAndHandwrittenSolutionsAlone(t *testing.T) {
 		if content := repository.Read(path); content != "old\n" {
 			t.Errorf("expected %s untouched, got %q", path, content)
 		}
+	}
+	expectedSubject := "Remove the AI solution of 2026 day 01 in Gleam to regenerate it"
+	if subject := strings.TrimSpace(repository.Git("log", "--format=%s", "-1", "HEAD~1")); subject != expectedSubject {
+		t.Errorf("expected the deletion %q, got %q", expectedSubject, subject)
 	}
 }
 
