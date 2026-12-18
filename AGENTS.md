@@ -31,7 +31,9 @@ handwritten solutions, so any influence between the two spoils the result.
 - **Don't run `scripts/regenerate_ai_solutions.py`.** It deletes AI solutions and starts sessions;
   only the maintainer runs it.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
-  handwritten solutions. Name workflows `ai-<language>.yml`.
+  handwritten solutions. Name workflows `ai-<language>.yml`, and the one that checks the
+  devcontainer `ai-<language>-devcontainer.yml`. The first reads its tool versions with
+  `NicoVIII/actions/read-versions` instead of stating them.
 - **Never commit puzzle texts, inputs, examples or answers to this repository**, also not inside
   tests or comments. It is public, and Advent of Code forbids republishing them. They belong in the
   private repository cloned at `puzzle-data/`, which the `puzzles` folders link to. Commit new data

@@ -1,5 +1,8 @@
 name: Tests - AI - Go
 
+# Runs on the runner with the versions the devcontainer pins. ai-go-devcontainer.yml checks the
+# devcontainer itself.
+
 on:
   push:
     paths:
@@ -17,17 +20,33 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: solutions-ai/go
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: NicoVIII/advent-of-code-data
           path: puzzle-data
           ssh-key: ${{ secrets.PUZZLE_DATA_KEY }}
           persist-credentials: false
-      - name: Run checks in the devcontainer
-        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+      - name: Read tool versions from the devcontainer
+        id: versions
+        uses: NicoVIII/actions/read-versions@60d1fff309693375c100468357d44a353c7da0d3 # read-versions/v0.1.0
         with:
-          subFolder: solutions-ai/go
-          push: never
-          runCmd: just check
+          path: solutions-ai/go/.devcontainer/devcontainer.json
+          read: |
+            go: go
+            just: just
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.versions.outputs.go }}
+          # The module has no dependencies, so there is no go.sum to key a cache on
+          cache: false
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+        with:
+          just-version: ${{ steps.versions.outputs.just }}
+      - run: just check
