@@ -1,6 +1,6 @@
 # Advent of Code
 
-This repository holds my solutions to the [Advent of Code](https://adventofcode.com/) puzzles.
+My solutions to the [Advent of Code](https://adventofcode.com/) puzzles, handwritten and by an AI agent.
 
 There is one project per language that holds all years, in `solutions/<language>`, e.g. `solutions/gleam`.
 
