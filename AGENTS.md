@@ -23,6 +23,9 @@ handwritten solutions, so any influence between the two spoils the result.
 - **Solve a day without its earlier versions in your own project.** A solution deleted to be
   regenerated stays unread, in git history too: don't open the code or diffs of commits that touched
   that day, only their subjects.
+- **Name a solution as an AI one in its commit subject**, e.g. `Add the AI solution of 2026 day 02
+  in Go`, and `Change the AI solution of …` for later work on it. The history mixes handwritten and
+  AI solutions, and `git log --oneline` should tell them apart without the paths.
 - **Assume valid puzzle input and crash where it isn't.** This narrows the "errors are values"
   standard: input that breaks the puzzle's rules is a bug, not an expected failure. Don't thread error
   types through for it and write no tests for it. Never skip or default such input, since that hides
