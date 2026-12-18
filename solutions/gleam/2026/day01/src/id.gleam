@@ -9,8 +9,7 @@ pub fn new(value: Int) -> Result(Id, _) {
   }
 }
 
-pub fn value(id: Id) -> Int {
-  case id {
-    Id(v) -> v
-  }
+pub fn to_int(id: Id) -> Int {
+  let Id(v) = id
+  v
 }

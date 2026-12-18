@@ -34,7 +34,7 @@ fn multiply_candidates(candidates: List(#(Id, Int))) -> String {
   candidates
   |> list.take(3)
   |> list.fold(1, fn(result, entry) {
-    entry.0 |> id.value |> int.multiply(result)
+    entry.0 |> id.to_int |> int.multiply(result)
   })
   |> int.to_string
 }
