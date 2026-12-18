@@ -30,6 +30,9 @@ handwritten solutions, so any influence between the two spoils the result.
   `solutions/`. The workflow runs it. Try changes to it on a throwaway repository, as its tests do.
 - **Don't run `just regenerate` (`scripts/regenerate-ai-solutions`).** It deletes AI solutions and
   starts sessions; only the maintainer runs it.
+- **Don't add a repository-wide `just check` or pre-commit hook.** Each project's `just check`, run in
+  its devcontainer and in its CI, is its gate, an exception to the standard's one gate. Read
+  [the decision](docs/decisions/0001-no-repository-wide-gate.md) before changing that.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
   handwritten solutions. Name workflows `ai-<language>.yml`, and the one that checks the
   devcontainer `ai-<language>-devcontainer.yml`. The first reads its tool versions with

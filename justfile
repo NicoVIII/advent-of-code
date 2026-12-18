@@ -2,7 +2,7 @@
 default:
     @just --list
 
-# Run every check
+# Run the checks of the scripts. Each project has its own, see docs/decisions/0001-no-repository-wide-gate.md
 check: check-scripts
 
 # Check formatting, vet and test the scripts
