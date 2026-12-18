@@ -1,0 +1,32 @@
+name: Devcontainer - Scripts
+
+# scripts.yml installs the tools on the runner, so this is what verifies an update of the
+# devcontainer, and the weekly run catches a feature that stopped working without a change here.
+on:
+  push:
+    paths:
+      - ".github/workflows/scripts-devcontainer.yml"
+      - ".devcontainer/**"
+  pull_request:
+    paths:
+      - ".github/workflows/scripts-devcontainer.yml"
+      - ".devcontainer/**"
+  schedule:
+    - cron: "53 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  devcontainer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run checks in the devcontainer
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+        with:
+          push: never
+          runCmd: just check-scripts

@@ -1,0 +1,11 @@
+{
+  "name": "Advent of Code",
+  "image": "mcr.microsoft.com/devcontainers/base:3.0.14-ubuntu26.04",
+  "features": {
+    // The additional tools would be installed in whatever version is the latest
+    "ghcr.io/devcontainers/features/go:1": { "version": "1.27.4", "installGoTools": false },
+    "ghcr.io/nicoviii/devcontainer-features/just:0.1": { "version": "1.59.0" },
+    "ghcr.io/nicoviii/devcontainer-features/lefthook:0.1": { "version": "2.3.2" }
+  },
+  "remoteUser": "vscode"
+}

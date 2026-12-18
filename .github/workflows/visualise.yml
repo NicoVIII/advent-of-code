@@ -10,17 +10,37 @@ on:
 permissions:
   contents: write
 
+env:
+  # repocarto runs the latest npm release unless its version input says otherwise. Dependabot only
+  # updates the commit of the action below, so raise this by hand along with it.
+  REPOCARTO_VERSION: "0.1.2"
+
 jobs:
   visualize:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test the statistics script
-        run: python3 -m unittest discover -s scripts
+      - name: Read tool versions from the devcontainer
+        id: versions
+        uses: NicoVIII/actions/read-versions@60d1fff309693375c100468357d44a353c7da0d3 # read-versions/v0.1.0
+        with:
+          read: |
+            go: go
+            just: just
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.versions.outputs.go }}
+          # The module has no dependencies, so there is no go.sum to key a cache on
+          cache: false
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+        with:
+          just-version: ${{ steps.versions.outputs.just }}
+      - name: Test the scripts
+        run: just check-scripts
       - name: Update statistics
         run: |
-          python3 scripts/update_statistics.py
+          just statistics
           git add docs/statistics.md
           if git diff --cached --quiet; then
             echo "Statistics unchanged"
@@ -37,10 +57,7 @@ jobs:
       - name: Update diagram of the handwritten solutions
         uses: aurelio-nakamura/repocarto@e0347b4c2d9f6553780fb60d4382cfe010c5afbc # v0.1.2
         with:
-          # The action runs the latest npm release by default. Dependabot only
-          # updates the commit above, so raise this by hand along with it, here
-          # and in the next step.
-          version: "0.1.2"
+          version: ${{ env.REPOCARTO_VERSION }}
           path: "solutions"
           title: "solutions"
           output: "images/solutions.svg"
@@ -49,7 +66,7 @@ jobs:
       - name: Update diagram of the AI solutions
         uses: aurelio-nakamura/repocarto@e0347b4c2d9f6553780fb60d4382cfe010c5afbc # v0.1.2
         with:
-          version: "0.1.2"
+          version: ${{ env.REPOCARTO_VERSION }}
           path: "solutions-ai"
           title: "solutions-ai"
           output: "images/solutions-ai.svg"

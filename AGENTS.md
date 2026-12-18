@@ -26,10 +26,10 @@ handwritten solutions, so any influence between the two spoils the result.
   types through for it and write no tests for it. Never skip or default such input, since that hides
   parser bugs behind a wrong answer. An outcome the puzzle itself allows, such as no path found, stays
   a value.
-- **Don't run `scripts/update_statistics.py` on this checkout.** It reads `solutions/`. The workflow
-  runs it. Try changes to it on a throwaway repository, as its tests do.
-- **Don't run `scripts/regenerate_ai_solutions.py`.** It deletes AI solutions and starts sessions;
-  only the maintainer runs it.
+- **Don't run `just statistics` (`scripts/update-statistics`) on this checkout.** It reads
+  `solutions/`. The workflow runs it. Try changes to it on a throwaway repository, as its tests do.
+- **Don't run `just regenerate` (`scripts/regenerate-ai-solutions`).** It deletes AI solutions and
+  starts sessions; only the maintainer runs it.
 - **Give agent solutions CI and Dependabot entries of their own.** The existing ones cover only
   handwritten solutions. Name workflows `ai-<language>.yml`, and the one that checks the
   devcontainer `ai-<language>-devcontainer.yml`. The first reads its tool versions with

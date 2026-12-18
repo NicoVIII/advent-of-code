@@ -20,6 +20,7 @@ updates:
    # List every project, don't use a glob: Dependabot can't tell whether globs
    # in two entries overlap and then rejects this whole file.
    directories:
+    - "/"
     - "/solutions-ai/gleam"
     - "/solutions-ai/go"
    schedule:
@@ -30,7 +31,9 @@ updates:
      minor-and-patch:
        update-types: ["minor", "patch"]
  - package-ecosystem: "gomod"
-   directory: "/solutions-ai/go"
+   directories:
+    - "/scripts"
+    - "/solutions-ai/go"
    schedule:
      interval: weekly
    cooldown:

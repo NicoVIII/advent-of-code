@@ -4,11 +4,13 @@ My solutions to the [Advent of Code](https://adventofcode.com/) puzzles, handwri
 
 There is one project per language that holds all years, in `solutions/<language>`, e.g. `solutions/gleam`.
 
+The scripts in `scripts`, which regenerate AI solutions and update the statistics, are written in Go and run with `just`. Open the repository root in its devcontainer, which brings both, or install the versions `.devcontainer/devcontainer.json` names.
+
 ## Handwritten and AI solutions
 
 Everything in `solutions` is written by me, by hand. Solutions written by an AI agent are kept apart in [`solutions-ai`](solutions-ai/README.md), which has the same structure: `solutions-ai/gleam` holds the agent's Gleam solutions. They are an experiment to see how an agent solves the puzzles with my [coding standards](docs/standards) and without access to my solutions.
 
-To regenerate AI solutions, e.g. after the standards changed, list the puzzles in `scripts/regenerate_ai_solutions.py` and run it. Each puzzle gets its own fresh Claude Code session; `scripts/regenerate_ai_solutions.py gleam/2026/01` regenerates just one.
+To regenerate AI solutions, e.g. after the standards changed, list the puzzles in `scripts/regenerate-ai-solutions/puzzle.go` and run `just regenerate`. Each puzzle gets its own fresh Claude Code session; `just regenerate gleam/2026/01` regenerates just one. It needs `claude` on the `PATH`, which the devcontainer doesn't bring.
 
 ## Puzzle data
 
@@ -28,7 +30,7 @@ In CI the workflows clone it with a read-only deploy key, stored as `PUZZLE_DATA
 
 ## Statistics
 
-[Statistics](docs/statistics.md) shows how many days have a solution and how much code there is, per year and language. A workflow updates it weekly. To do it yourself, run `python3 scripts/update_statistics.py`.
+[Statistics](docs/statistics.md) shows how many days have a solution and how much code there is, per year and language. A workflow updates it weekly. To do it yourself, run `just statistics`.
 
 ## Repository structure
 
