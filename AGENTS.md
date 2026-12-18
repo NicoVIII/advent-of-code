@@ -31,3 +31,23 @@ handwritten solutions, so any influence between the two spoils the result.
   tests or comments. It is public, and Advent of Code forbids republishing them. They belong in the
   private repository cloned at `puzzle-data/`, which the `puzzles` folders link to. Commit new data
   there.
+
+## Standards
+
+The standards this repository follows are pinned in `docs/standards/`; an empty folder is filled by
+`git submodule update --init`. A task usually falls under several of them: before starting, read
+every one whose work the task includes.
+
+- `code-style.md`: writing or reviewing any code.
+- `architecture.md`: designing, changing or reviewing module structure, domain types, boundaries or
+  error handling.
+- `testing.md`: writing, placing or reviewing tests, or verifying by hand that a change works.
+- `repo-setup.md`: changing tooling: task runner, hooks, CI, devcontainers, dependency updates,
+  repository settings.
+- `documentation.md`: writing or reviewing a README, `AGENTS.md` or other docs.
+- `github.md`: filing, labelling or closing an issue. The scope labels `tooling` and
+  `documentation` go on `foundation` issues.
+- `commit-messages.md`: writing a commit message.
+
+The pin moves only with an audit against the new version, so a Dependabot pull request for it is
+not merged: it signals that an audit is due.

@@ -47,3 +47,11 @@ updates:
    groups:
      minor-and-patch:
        update-types: ["minor", "patch"]
+ # A pull request here is not merged: it signals that an audit against the
+ # newer standards is due, and the audit moves the pin.
+ - package-ecosystem: "gitsubmodule"
+   directory: "/"
+   schedule:
+     interval: weekly
+   cooldown:
+     default-days: 7
