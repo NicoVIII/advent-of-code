@@ -1,19 +1,20 @@
 import gleam/list
 import gleam/string
-import simplifile
+import puzzle_data
 import year2026/day02
 
-const puzzle_folder = "../../puzzle-data/2026/puzzles/02/"
+fn read(file: String) -> String {
+  puzzle_data.read("2026", "02", file)
+}
 
 fn read_lines(file: String) -> List(String) {
-  let assert Ok(content) = simplifile.read(puzzle_folder <> file)
-  content |> string.trim_end |> string.split("\n")
+  read(file) |> string.trim_end |> string.split("\n")
 }
 
 /// Pairs the answers for `<name>-input.txt` with those recorded in
 /// `<name>-output.txt`, leaving out the parts recorded as `-`.
 fn compared_answers(name: String) -> List(#(String, String)) {
-  let assert Ok(input) = simplifile.read(puzzle_folder <> name <> "-input.txt")
+  let input = read(name <> "-input.txt")
   let answers = day02.solve(input) |> string.split("\n")
   list.zip(answers, read_lines(name <> "-output.txt"))
   |> list.filter(fn(pair) { pair.1 != "-" })

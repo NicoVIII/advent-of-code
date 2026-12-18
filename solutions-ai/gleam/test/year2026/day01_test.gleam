@@ -1,12 +1,9 @@
 import gleam/string
-import simplifile
+import puzzle_data
 import year2026/day01
 
-const puzzle_folder = "../../puzzle-data/2026/puzzles/01/"
-
 fn read(file: String) -> String {
-  let assert Ok(content) = simplifile.read(puzzle_folder <> file)
-  content
+  puzzle_data.read("2026", "01", file)
 }
 
 fn answers_for(input_file: String) -> String {
