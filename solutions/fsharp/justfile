@@ -26,3 +26,7 @@ test year day:
 
 test-all:
     ./test-all.sh
+
+check:
+    dotnet tool restore
+    just test-all

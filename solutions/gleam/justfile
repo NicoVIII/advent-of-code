@@ -1,5 +1,5 @@
-[arg('year', pattern='\d{4}')]
 [arg('day', pattern='\d{2}')]
+[arg('year', pattern='\d{4}')]
 new year day:
     mkdir -p {{ year }}
     cd {{ year }} && gleam new day{{ day }}
@@ -18,15 +18,17 @@ new year day:
     sed -i -e 's/<<day>>/{{ day }}/g' {{ year }}/day{{ day }}/test/day{{ day }}_test.gleam
     sed -i -e 's/<<year>>/{{ year }}/g' {{ year }}/day{{ day }}/test/day{{ day }}_test.gleam
 
-[arg('year', pattern='\d{4}')]
 [arg('day', pattern='\d{2}')]
+[arg('year', pattern='\d{4}')]
 run year day input="puzzle":
     cd {{ year }}/day{{ day }} && gleam run -- "../../../../puzzle-data/{{ year }}/{{ day }}/{{ input }}-input.txt"
 
-[arg('year', pattern='\d{4}')]
 [arg('day', pattern='\d{2}')]
+[arg('year', pattern='\d{4}')]
 test year day:
     cd {{ year }}/day{{ day }} && gleam test
 
 test-all:
     ./test-all.sh
+
+check: test-all
