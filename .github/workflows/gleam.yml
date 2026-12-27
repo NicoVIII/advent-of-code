@@ -1,5 +1,8 @@
 name: Tests - Gleam
 
+# Runs on the runner with the versions the devcontainer pins. gleam-devcontainer.yml checks the
+# devcontainer itself.
+
 on:
   push:
     paths:
@@ -17,18 +20,34 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: solutions/gleam
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: NicoVIII/advent-of-code-data
           path: puzzle-data
           ssh-key: ${{ secrets.PUZZLE_DATA_KEY }}
           persist-credentials: false
+      - name: Read tool versions from the devcontainer
+        id: versions
+        uses: NicoVIII/actions/read-versions@60d1fff309693375c100468357d44a353c7da0d3 # read-versions/v0.1.0
+        with:
+          path: solutions/gleam/.devcontainer/devcontainer.json
+          read: |
+            otp: image
+            gleam: gleam
+            just: just
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
-          otp-version: "27.1.2"
-          gleam-version: "1.19.2"
-          rebar3-version: "3"
-      - name: Run tests
-        run: ./solutions/gleam/test-all.sh
+          otp-version: ${{ steps.versions.outputs.otp }}
+          gleam-version: ${{ steps.versions.outputs.gleam }}
+          version-type: strict
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+        with:
+          just-version: ${{ steps.versions.outputs.just }}
+      - run: just check
