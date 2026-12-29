@@ -13,6 +13,14 @@ fn get_output_filename(input_filename) {
   string.replace(input_filename, each: "-input", with: "-output")
 }
 
+fn check_part(name, solver, expected, data) {
+  case solver, expected {
+    Some(solver), Some(expected) -> should.equal(solver(data), expected)
+    None, Some(_) -> io.println(name <> ": skipped, no solver")
+    _, None -> Nil
+  }
+}
+
 pub fn run_for_testset(
   preprocess preprocess: fn(String) -> a,
   solve_part1 solve_part1: Option(fn(a) -> String),
@@ -20,11 +28,7 @@ pub fn run_for_testset(
   solution solution: Solution,
 ) {
   let basepath =
-    "../../../../puzzle-data/"
-    <> solution.year
-    <> "/"
-    <> solution.day
-    <> "/"
+    "../../../../puzzle-data/" <> solution.year <> "/" <> solution.day <> "/"
   io.println("Testing with inputs from: " <> basepath)
   let assert Ok(entries) = simplifile.read_directory(basepath)
   list.filter(entries, fn(entry) { string.ends_with(entry, "-input.txt") })
@@ -61,19 +65,7 @@ pub fn run_for_testset(
     }
 
     let preprocessed_data = input |> string.trim() |> preprocess()
-    case solve_part1, part1_expected {
-      Some(part1), Some(expected) -> {
-        let actual = part1(preprocessed_data)
-        should.equal(actual, expected)
-      }
-      _, _ -> Nil
-    }
-    case solve_part2, part2_expected {
-      Some(part2), Some(expected) -> {
-        let actual = part2(preprocessed_data)
-        should.equal(actual, expected)
-      }
-      _, _ -> Nil
-    }
+    check_part("Part 1", solve_part1, part1_expected, preprocessed_data)
+    check_part("Part 2", solve_part2, part2_expected, preprocessed_data)
   })
 }
