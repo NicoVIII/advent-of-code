@@ -1,6 +1,3 @@
-import gleam/int
-import gleam/order.{type Order}
-
 pub type Waypoint {
   Red
   Orange
@@ -10,7 +7,7 @@ pub type Waypoint {
   Violet
 }
 
-pub fn from_string(input: String) -> Result(Waypoint, _) {
+pub fn from_string(input: String) -> Result(Waypoint, Nil) {
   case input {
     "r" -> Ok(Red)
     "o" -> Ok(Orange)
@@ -36,12 +33,6 @@ fn value(waypoint: Waypoint) -> Int {
 pub fn distance_to_next(current: Waypoint, next next: Waypoint) -> Int {
   case current == next {
     True -> 6
-    False -> {
-      { value(next) - value(current) + 6 } % 6
-    }
+    False -> { value(next) - value(current) + 6 } % 6
   }
-}
-
-pub fn compare(a: Waypoint, b: Waypoint) -> Order {
-  int.compare(value(a), value(b))
 }

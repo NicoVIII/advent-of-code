@@ -2,7 +2,7 @@ import gleam/dict
 import gleam/function
 import gleam/int
 import gleam/list
-import gleam/order
+import gleam/order.{type Order}
 import gleam/result
 import gleam/string
 import solutionbase
@@ -17,38 +17,42 @@ fn parse(input: String) -> Result(List(Id), _) {
   })
 }
 
-fn prepare(input: List(Id)) -> List(#(Id, Int)) {
+type IdCount =
+  #(Id, Int)
+
+fn count_ids(input: List(Id)) -> List(IdCount) {
   list.group(input, function.identity)
   |> dict.map_values(fn(_, id_list) { list.length(id_list) })
   |> dict.to_list
 }
 
-pub fn preprocess(input: String) -> List(#(Id, Int)) {
-  case parse(input) {
-    Ok(parsed_data) -> prepare(parsed_data)
-    Error(Nil) -> panic as "Failed to parse input."
-  }
+pub fn preprocess(input: String) -> List(IdCount) {
+  let assert Ok(ids) = parse(input) as "Failed to parse input."
+  count_ids(ids)
 }
 
-fn multiply_candidates(candidates: List(#(Id, Int))) -> String {
+fn multiply_first_3(candidates: List(IdCount)) -> String {
   candidates
   |> list.take(3)
-  |> list.fold(1, fn(result, entry) {
-    entry.0 |> id.to_int |> int.multiply(result)
-  })
+  |> list.map(fn(entry) { id.to_int(entry.0) })
+  |> int.product
   |> int.to_string
 }
 
-pub fn part1(data: List(#(Id, Int))) -> String {
-  data
-  |> list.sort(fn(a, b) { int.compare(a.1, b.1) |> order.negate })
-  |> multiply_candidates
+fn by_count(entry1: IdCount, entry2: IdCount) -> Order {
+  int.compare(entry1.1, entry2.1)
 }
 
-pub fn part2(data: List(#(Id, Int))) -> String {
+pub fn part1(data: List(IdCount)) -> String {
   data
-  |> list.sort(fn(a, b) { int.compare(a.1, b.1) })
-  |> multiply_candidates
+  |> list.sort(order.reverse(by_count))
+  |> multiply_first_3
+}
+
+pub fn part2(data: List(IdCount)) -> String {
+  data
+  |> list.sort(by_count)
+  |> multiply_first_3
 }
 
 pub fn main() -> Nil {

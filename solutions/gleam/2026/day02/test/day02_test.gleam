@@ -8,7 +8,7 @@ pub fn testset_test() {
   testbase.run_for_testset(
     day02.preprocess,
     Some(day02.part1),
-    option.None,
+    Some(day02.part2),
     Solution(year: "2026", day: "02"),
   )
 }
