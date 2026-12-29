@@ -21,3 +21,9 @@ statistics:
 [working-directory('scripts')]
 regenerate *puzzles:
     go run ./regenerate-ai-solutions {{ puzzles }}
+
+# Start a session that reviews handwritten solutions, once they are committed: agents don't run it, see AGENTS.md
+[working-directory('review')]
+review:
+    @changes="$(git status --porcelain -- ../solutions)" && if [ -n "$changes" ]; then echo "Commit the solutions before their review:"; echo "$changes"; exit 1; fi
+    claude

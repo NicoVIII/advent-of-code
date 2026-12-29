@@ -5,6 +5,9 @@ in older commits. Agents work only in `solutions-ai/`, in one project per langua
 years. The repository compares what an agent writes on its own with the
 handwritten solutions, so any influence between the two spoils the result.
 
+A session started in `review/` is the one exception: it reviews handwritten solutions, and only
+[Reviewing handwritten solutions](#reviewing-handwritten-solutions) says what it may do there.
+
 - **Never read or change anything under a `solutions/` directory**, whichever way: file tools,
   shell commands, searches across the repository, git history, other branches or GitHub. The deny
   rules in `.claude/settings.json` don't catch every route. Exclude the directories from
@@ -12,7 +15,7 @@ handwritten solutions, so any influence between the two spoils the result.
   `find . -name solutions -prune -o <test> -print`. Filtering the output afterwards, as with
   `| grep -v solutions/`, still reads the directories.
 - **Work only in a session started at the repository root.** Started in a subdirectory, Claude Code
-  doesn't load the deny rules. If yours was, stop and tell the maintainer.
+  doesn't load the deny rules. If yours was, and not in `review/`, stop and tell the maintainer.
 - **Depend on nothing in there either.** Helper libraries, scripts and configuration for agent
   solutions are written from scratch in `solutions-ai/`.
 - **Solve each puzzle independently of your solutions in other languages.** Before and while solving
@@ -35,6 +38,8 @@ handwritten solutions, so any influence between the two spoils the result.
   `solutions/`. The workflow runs it. Try changes to it on a throwaway repository, as its tests do.
 - **Don't run `just regenerate` (`scripts/regenerate-ai-solutions`).** It deletes AI solutions and
   starts sessions; only the maintainer runs it.
+- **Don't run `just review`, and don't start a session in `review/` any other way.** It reads
+  `solutions/`; only the maintainer runs it.
 - **Don't add a repository-wide `just check` or pre-commit hook.** Each project's `just check`, run in
   its devcontainer and in its CI, is its gate, an exception to the standard's one gate. Read
   [the decision](docs/decisions/0001-no-repository-wide-gate.md) before changing that.
@@ -50,6 +55,18 @@ handwritten solutions, so any influence between the two spoils the result.
   tests or comments. It is public, and Advent of Code forbids republishing them. They belong in the
   private repository cloned at `puzzle-data/`, which the solutions read from. Commit new data
   there.
+
+## Reviewing handwritten solutions
+
+This applies only to a session started in `review/`, which `just review` does. The maintainer wants
+to learn from the puzzles, so the review explains and the maintainer makes the changes.
+
+- **Read the solution the maintainer names in `solutions/`, and never `solutions-ai/`.**
+- **Report bugs, unidiomatic code, and what a more idiomatic version would do differently and why.**
+  Show short snippets of the idiom, not a rewritten solution.
+- **Change nothing**, also not through a subagent or another session. `solutions/` stays handwritten.
+- **Suggest a lesson that should reach AI solutions as a change to the standards**, never as a line
+  in this file, a memory or a note about a puzzle.
 
 ## Standards
 
