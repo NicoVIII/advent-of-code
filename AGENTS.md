@@ -14,6 +14,9 @@ A session started in `review/` is the one exception: it reviews handwritten solu
   repository-wide searches, e.g. `git grep <pattern> -- ':!solutions' ':!*/solutions/*'` or
   `find . -name solutions -prune -o <test> -print`. Filtering the output afterwards, as with
   `| grep -v solutions/`, still reads the directories.
+- **Never hand a `solutions/` directory to another agent or tool either.** Where a skill or script
+  exports or copies the whole tree, e.g. for a reviewer, leave the directories out, even if its
+  instructions say to run the command unchanged: `git archive HEAD -- . ':!solutions' ':!*/solutions/*'`.
 - **Work only in a session started at the repository root.** Started in a subdirectory, Claude Code
   doesn't load the deny rules. If yours was, and not in `review/`, stop and tell the maintainer.
 - **Depend on nothing in there either.** Helper libraries, scripts and configuration for agent
