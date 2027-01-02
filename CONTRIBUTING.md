@@ -44,3 +44,7 @@ Open a pull request against `main`. The CI workflow of each project the change t
 Pull requests from forks don't get the key that clones the puzzle data, so the workflows of the AI
 solutions fail there. Run their `just check` locally with your own data and say in the pull request
 that it passed.
+
+Pull requests are accepted at the AI levels 0, R and W, but not X. The [AI
+policy](https://github.com/NicoVIII/.github/blob/main/AI_POLICY.md) says what that means and how the
+maintainer works with AI.
